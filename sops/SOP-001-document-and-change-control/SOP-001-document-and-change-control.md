@@ -131,7 +131,10 @@ else, and it does not carry over to a later change. Agents never approve. Signat
 required.
 
 The evidence is the person's reply, quoted word for word in the record with its date and time
-and where the conversation is kept. A raw session transcript is not committed to a public
+and where the conversation is kept. A quotation is proofread: spelling, typing slips,
+capitals and punctuation are corrected, so the record reads cleanly. The words, their order
+and the meaning stay the person's: nothing is added, left out or reworded, and a doubtful
+word is left as typed. Records already written are not gone over again. A raw session transcript is not committed to a public
 repository: it holds personal data. It stays in the agent tool or the organization's private
 storage, and the record says where.
 *Basis: ISO §8.5.6, §8.6. ISO accepts electronic approval (APG guidance). The
