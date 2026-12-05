@@ -59,6 +59,29 @@ minimalQMS hasn't been released yet, so it doesn't control its own changes yet.
 After `QMS-rev-A` is tagged, this repo follows its own SOP-001: every change needs an
 ECR issue, and every commit references it (`(ECR #n)`).
 
+## Releasing minimalQMS
+
+A release is made by the human, or by the agent on the human's words that name it ("release
+QMS-rev-A"), each step asked for separately (SOP-001 sections 5 and 6). The steps, in order:
+
+1. **Review.** An independent agent review of the whole repository (a fresh session with no
+   memory of the work), then the human's own review. Findings are fixed or listed in
+   `CHANGELOG.md` under "Not in this release".
+2. **Dry run.** Render a throwaway project from the branch, run its tracker and its release
+   check, and confirm every YAML and CSV file parses. `python tools/sync_template.py --check`
+   reports the template copies are current.
+3. **Release pull request,** dated the day it is merged, never earlier:
+   - every SOP header: `status: released`, with the date;
+   - `CHANGELOG.md`: the "Unreleased" heading becomes the release name and date;
+   - this file: the bootstrap section is removed.
+4. **Tags,** after the merge, on the merge commit: `QMS-rev-A` and the version number the
+   template tool reads (`1.0.0`), with a GitHub Release that carries the changelog entry. The
+   playbook gets the tag `QMS-rev-A` the same day. The parts library is not tagged.
+5. **Check the release.** `copier copy` with no version named gives a project whose
+   `plan.yaml` says `qms_rev: "1.0.0"`.
+6. **After the release** `main` holds work toward the next revision. A correction to a
+   release is made on a branch from its tag and tagged `1.0.1`, `1.0.2`, ...
+
 ## Changing a form
 
 After changing any SOP appendix, run `python tools/sync_template.py` so the product

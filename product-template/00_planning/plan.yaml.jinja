@@ -3,7 +3,7 @@ involvement: {{ involvement }}   # agent-driven, balanced or human-driven: how m
 product: null              # top assembly part number, allocated in the design stage
 iteration: 1
 origin: {{ origin }}        # new, or existing: an existing design being adopted (SOP-004 section 7a)
-qms_rev: "{{ _commit }}"   # the minimalQMS revision this project runs under
+qms_rev: "{{ _commit }}"   # the minimalQMS release this project runs under (1.0.0 is QMS-rev-A); it changes only between pieces of work (SOP-004 section 4)
 goal: ""                   # written at G0
 problem: ""                # what problem it solves, and for whom (G0)
 addresses: []              # after the first release: the ECRs in work, by ID

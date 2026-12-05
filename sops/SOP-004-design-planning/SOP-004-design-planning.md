@@ -73,7 +73,19 @@ a minimalQMS choice.*
 being adopted, section 7a), the goal, scope, responsibilities (from `roles.yaml`), and for each
 gate the target date, actual date and approval reference. Change a target date through a
 PR with a one-line reason; earlier targets remain in the git history.
-*Basis: ISO §8.3.2. Recording planned and actual dates is a minimalQMS choice.*
+
+**The minimalQMS release a project runs under.** `plan.yaml` records it (`qms_rev`), and it
+is a released version of minimalQMS (SOP-001 section 5), not its `main`. A project keeps one
+release from the start of a piece of work to its end:
+- a new project starts from the latest release;
+- it moves to a later release (`copier update`, in a pull request of its own) only between
+  pieces of work: before a change request is raised, never while a gate group or a change
+  request is in work. The agent proposes the update when a change request is raised and a
+  later release exists; the person decides;
+- the playbook's work instructions are read as they stand at the same release. The parts
+  library is the exception: it is always used as it is on its `main` (SOP-002 section 5).
+*Basis: ISO §8.3.2, §7.5.3. Recording planned and actual dates, and holding one release per
+piece of work, are minimalQMS choices.*
 
 ## 5. Requirements and risks
 - `requirements.yaml`: each requirement has an ID (`REQ-nnn`), a statement, a source

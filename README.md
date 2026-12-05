@@ -124,8 +124,10 @@ copier copy gh:kelvinchow23/minimal-qms-rulebook my-product
 ```
 
 It asks for a project name, a 3-letter project code and your name, then creates the
-folders, forms and agent instructions. The new repo records which version of minimalQMS it
-was built under, and `copier update` picks up newer versions later as a reviewable change.
+folders, forms and agent instructions. The new repo starts from the latest release of
+minimalQMS, not from work in progress, and records which release it runs under. `copier update`
+moves it to a later release as a reviewable change, between pieces of work and never in the
+middle of one.
 
 ## Showcases
 

@@ -23,7 +23,8 @@ parts, harnesses), assemblies, firmware and consumables. Also serial numbers of 
 
 ## 3. Part numbers
 Every item on a BOM has a part number (PN). The rules, whatever the format:
-- A PN identifies one item: it never changes meaning and is never reused.
+- A PN identifies one item: it never changes meaning, is never reused and is never deleted.
+  An item that is no longer to be used is marked obsolete, with the reason, and stays listed.
 - An assembly's PN shows that it is an assembly, and a custom item's PN shows that it is
   custom rather than bought, so a BOM line says by itself whether it needs its own build
   document (SOP-006) or a supplier.
@@ -107,8 +108,12 @@ Custom parts and assemblies take their state from git, through their build docum
 | Obsolete | Superseded by a later revision or no longer in any current BOM; earlier revisions stay in their tags and releases. |
 
 OTS parts have no lifecycle: a part in the OTS library is available for use. A part that is
-no longer to be used stays in the library; its notes start with `Obsolete` and give the
-reason. State changes follow SOP-001.
+no longer to be used stays in the library; its notes start with `Obsolete:` and give the
+reason: it is a bad part, it is no longer sold, its supplier is no longer approved, or
+another part replaces it. The library's check fails when a part number is removed. Because
+nothing is ever removed, the library has no releases: every project uses it as it is on its
+`main`, whichever minimalQMS release the project runs under (SOP-004 section 4). State
+changes follow SOP-001.
 *Basis: ISO §8.5.2, §7.5.3, §8.3.4 (verification before release). Using git as the record of
 state, and releasing after the first units are verified, are minimalQMS choices.*
 

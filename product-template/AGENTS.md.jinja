@@ -147,6 +147,12 @@ Activities: `planning`, `requirements`, `design`, `part_selection`, `purchasing`
 - Lists that grow are CSV or YAML, not Markdown tables.
 - Records are plain text a person could read in 20 years.
 - Canadian English spelling.
+- **One minimalQMS release per piece of work.** The project runs under the release in
+  `00_planning/plan.yaml` (`qms_rev`). Do not run `copier update` while a gate group or a
+  change request is in work. When a change request is raised and a later release exists,
+  propose the update as its own pull request first; the human decides. Read the playbook's
+  skills as they stand at that release. The parts library is always used as it is on its
+  `main`: a part number there is never deleted, only marked `Obsolete:` with the reason.
 - **Proofread a person's words when you quote them** in a record (worklog, minutes, an ECR
   line, a pull request): correct spelling, typing slips, capitals and punctuation, and nothing
   else. Keep their words, their order and their meaning; do not add, drop or reword, and leave
