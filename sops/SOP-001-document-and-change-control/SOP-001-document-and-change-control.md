@@ -87,14 +87,13 @@ changes after G1, and every change after release, follow steps 1 to 7.
   units, by ID. The agent proposes the list and the person confirms it. Risk is assessed on
   every ECR; the answer may be `risk: no change`, but it is written. When unsure whether
   something is affected, it is.
-- **Change review** (`status: in work`): the person approves why the change is made, what it
-  affects and the design, before anything is bought or built (the approval is quoted on the
-  line). Where nothing has to be bought, built or tested, this approval and the approval of
-  the finished change are given together.
+- **Involvement** (`involvement`): the level the ECR runs at (SOP-004 section 3a and 7). It
+  sets how many approvals there are. At `agent-driven`, the default, the person's request is
+  the go-ahead (quoted on the line, `status: in work`), the agent carries out the whole
+  change, and the person looks over every change in one pull request and approves once.
 
-A change is the design cycle again, for what it changes (SOP-004 section 7); its size sets
-how much a person does. The agent may carry out a small change from start to end, and the
-person gives the approvals.
+A change is the design cycle again, for what it changes (SOP-004 section 7), but its stages
+are not approved one at a time.
 
 In the change itself:
 - a requirement or test the ECR affects goes back to `not verified (ECR-nnn)`, a risk to
@@ -105,7 +104,7 @@ In the change itself:
   assembly gets a new revision too, because its BOM lists each part's revision (SOP-002);
 - units already built are left as they are or reworked, each recorded in
   `builds/unit_history.csv`;
-- **release review:** before the approver is asked to approve the finished change, the result
+- before the approver is asked to approve the finished change, the result
   is evaluated against what changed, the release conditions (SOP-007 section 6) are met for
   what the ECR affects, and the agent shows the result of
   `python tools/lifecycle.py --release-check`. After the merge the new revision is tagged and

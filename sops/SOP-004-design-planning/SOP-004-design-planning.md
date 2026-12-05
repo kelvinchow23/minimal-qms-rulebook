@@ -43,7 +43,7 @@ Each product chooses how much the human signs off and how much the agent does an
 like an agent tool's permission modes. The gates are always G0 to G4; the level sets which
 gates are passed together in one approval. Gates passed together share one date and one
 approval reference in `plan.yaml`. The level is set per iteration in `plan.yaml`
-(`involvement`), so each iteration can use a different one: for example an agent-driven first
+(`involvement`), and after the first release per change request on its ECR line (section 7), so each can use a different one: for example an agent-driven first
 prototype, then a human-driven iteration of the version others will build. Within an
 iteration it may change between gates through a PR, for the gates not yet passed. The design controls ISO 9001 §8.3 requires (inputs, reviews,
 verification, validation, controlled changes, records) are met at every level, scaled to the
@@ -140,18 +140,26 @@ changes:**
 | Stage of the cycle | In an ECR |
 |---|---|
 | Scope and requirements (G0, G1) | Why the change is made (`source`) and what it affects (`affects`): requirements, risks, tests, parts, documents, built units. Risk is assessed every time. |
-| Design (G2) | The design change, with new revisions or part numbers (SOP-002 section 4). **Change review:** the person approves why, what is affected and the design, before anything is bought or built. |
+| Design (G2) | The design change, with new revisions or part numbers (SOP-002 section 4). |
 | Build and verify (G3) | What the change affects is built and tested again; nothing else is reopened. |
-| Release (G4) | **Release review:** the result is evaluated against what changed, the release conditions (SOP-007 section 6) are met for it, and the new revision or part is released. |
+| Release (G4) | The result is evaluated against what changed, the release conditions (SOP-007 section 6) are met for it, and the new revision or part is released. |
 
-The size of the ECR sets how much of this a person does, not whether it is done. The agent
-proposes the size with the ECR and the person confirms it:
-- **A small change** (e.g. a variant with imperial screws for one user: a new BOM, a new part
-  number, new instructions) is carried out by the agent from start to end. The person gives
-  the two approvals, each in a line; where nothing has to be bought, built or tested, the two
-  are given together on the finished change.
-- **A large change** (a new item, a redesign) uses the gate checklists (SOP-004-A06) for what
-  it changes, and its two reviews are formal design reviews (SOP-003).
+**The stages are not approved one at a time.** Each ECR runs at an involvement level (section
+3a), recorded on its line; the level sets how many approvals there are, as it does for the
+first release. The agent proposes the level and the person may change it.
+
+- **Agent-driven** (the default for a change): one request and one approval. The person asks
+  for the change in a sentence ("this user needs imperial screws", "this part is obsolete,
+  find another source"); those words, quoted on the ECR line, are the go-ahead. The agent
+  raises the ECR and carries out the whole cycle: the affected list and the risk assessment,
+  the design change, new revisions or part numbers, the BOM, the instructions, the checks.
+  It brings everything in one pull request with a summary of every change. The person looks
+  over all of it and approves once. Where something must be ordered or a unit built to show
+  the change works, that approval comes before the order, and the result is closed with one
+  recorded line, as for G3 + G4 in section 3a.
+- **Balanced:** two approvals: why, what is affected and the design; then the verified result.
+- **Human-driven:** each stage on its own, with formal design reviews (SOP-003) and the gate
+  checklists (SOP-004-A06) for what the change affects.
 
 Several ECRs may be released together as one new revision. Inputs to an ECR are the future
 improvements list (section 11), nonconformances (SOP-008), feedback from use and review

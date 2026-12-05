@@ -8,8 +8,8 @@ prepare the review package (SOP-003) and asks them during the stage, so that the
 answered as the work happens rather than at the gate.
 
 After the first release, work is raised as a change request, which is the same cycle again
-for what it changes (SOP-004 section 7). A large change answers each question below for
-what it changes; a small one needs only the ECR line and its two approvals.
+for what it changes (SOP-004 section 7). A human-driven change answers each question below
+for what it changes; an agent-driven one needs only the ECR line and its one approval.
 
 Before any gate: every line of the findings list (`02_design/reviews/findings.csv`, SOP-003
 section 6a) raised so far is decided or deferred.
@@ -25,8 +25,8 @@ section 6a) raised so far is decided or deferred.
 - [ ] What is in scope, and what is explicitly out?
 - [ ] What is made in-house, and what is bought?
 - [ ] Who approves, and who builds?
-- [ ] For a large change to a released product: which release does it build on, and which
-      ECR is it?
+- [ ] For a human-driven change to a released product: which release does it build on, and
+      which ECR is it?
 - [ ] For an existing design being adopted (SOP-004 section 7a): what exists and where (CAD,
       built units, documents), what is missing, and is the design as found kept unedited?
       Is the as-found inventory started?
@@ -70,7 +70,7 @@ exported before the review; the operating and service guide in outline. Software
 - [ ] For an adopted design: does every inventory line end as a BOM line, a make file or
       "not needed"? Is any part needed for the rebuild still not identified or no longer
       available? Are differences between the unit and the CAD decided?
-- [ ] For a large change to a released product: is everything it affects on the ECR's list,
+- [ ] For a human-driven change to a released product: is everything it affects on the ECR's list,
       and is each change a new revision or a new part (SOP-002)?
 
 ## G3 Verified
