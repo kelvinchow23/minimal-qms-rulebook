@@ -130,68 +130,27 @@ problem is corrected by a design change (SOP-001) with a review of that change, 
 a rebuild or retest. G3 is passed only when the results meet the requirements.
 *Basis: ISO §8.3.4, §8.3.5. Passing gates in quick succession is a minimalQMS choice.*
 
-## 7. Iterations
-Development repeats in iterations. Each iteration starts at G0 from the last release and
-passes the gates again, for what it changes. *This section has not yet been run on a second
-iteration of a real project; expect corrections.*
+## 7. After the first release
+The gates are passed once for each item: when it is released for the first time. That is the
+first iteration of a product, and later an item that was left out of it (e.g. the software)
+or a new variant (a new top assembly beside the released one, SOP-002 section 8). Such a pass
+starts at G0 from what is already released; its plan names the ECRs and future improvements
+it takes up (`addresses`), and a gate it does not affect is skipped, with the reason in
+`plan.yaml`.
 
-**Which route a change takes.** A change to a released design takes one of three routes. The
-agent proposes the route when the change request is raised, naming the reason; the person
-confirms; the route is recorded on the ECR line (`route`).
+**Every change to a released design is a change request (ECR, SOP-001 section 6).** There is
+no second pass through the gates, whatever the change: a fix, a changed or added requirement,
+a new risk, a new test, a replaced part. The ECR states where the change comes from and what
+it affects; what it affects is verified again; nothing else is reopened. Several ECRs may be
+released together as one new revision.
 
-| Route | When | What is done |
-|---|---|---|
-| `ecr` (no gates) | The change stays inside the approved requirements, and the tests that exist can show it works: a fix to a part, an equivalent component, a correction to a document. | SOP-001 alone: ECR, review, a new revision of what changed, the affected tests run again. |
-| `iteration` | Any one of the triggers below. | Kick-off at G0, then the gates the change touches. |
-| `new part` | The result is not interchangeable with the released one, or serves a different use. | A new part number (SOP-002 section 4), and a new project where the product itself is different. |
+Inputs to an ECR are the future improvements list (section 11), nonconformances (SOP-008),
+feedback from use and review findings deferred to a later revision.
 
-A change starts an iteration when any one of these is true:
-1. **The requirements change:** one is added, removed, or its limit changes.
-2. **A new risk appears, or a closed one reopens.**
-3. **Verification has to be redesigned:** the existing tests cannot show the change works.
-4. **An item is released for the first time** (e.g. the software, or a new variant: a new top
-   assembly beside the released one, SOP-002 section 8).
+A change that is not interchangeable with the released design is a new part number (SOP-002
+section 4); a different product is a new project.
 
-The person may also start an iteration to plan several changes together. That is a choice;
-no number of changes forces one.
-
-These do not start one by themselves: a failed build (the iteration stays in build-and-verify
-until it passes, section 6), a part replaced by a drop-in alternate, a redline, or a problem
-found in use that one fix inside the requirements resolves.
-
-**Kick-off.** One pull request at G0:
-1. Move the finished iteration's `plan.yaml` and `scorecard.csv` to
-   `00_planning/history/iteration_<n>/`, as they stood at its release. Nothing else is moved
-   or copied: the state of every other file at that release is its tag (SOP-002 section 5).
-2. Write the new `plan.yaml`: `iteration`, `baseline` (the release tag it starts from),
-   `reason` (problem found in a build or in use, scope change, part no longer available, cost),
-   `addresses` (the ECRs, nonconformances and future improvements it takes up), the scope, the
-   involvement level, and gate targets. Start a new `scorecard.csv`.
-3. Add a row to `00_planning/history/README.md`: iteration, revision, release date, the reason
-   it was started, and links to its release, its plan and the builds made from it.
-
-**Nothing starts empty.** Requirements, risks, the BOM, the build-document sources and the
-tests carry forward and are edited in place. Reviews, change requests, findings, redlines,
-builds and the worklog keep counting (`DR-005` follows `DR-004`, `B002` follows `B001`).
-
-**Impact pass (G1).** For everything carried forward, the agent proposes and the person
-confirms whether the iteration changes it:
-- a requirement, risk or test the iteration does not affect keeps its result, marked
-  `carried: <result> at rev <X>`; it is not verified again;
-- one it affects goes back to `not verified` (a risk to `open`) and is verified in this
-  iteration. When unsure, it is affected.
-The same pass names the parts and documents that get a new revision; the others keep theirs,
-and the BOM lists each part's own revision (SOP-002). It also decides what happens to units
-already built: left as they are, or reworked, each recorded in `builds/unit_history.csv`.
-
-- **Scope of each gate:** only what the iteration changes. A gate the iteration does not
-  affect is skipped, with the reason in `plan.yaml`. Review packages cover the changes since
-  the baseline.
-- **Release:** the release conditions (SOP-007 section 6) apply to what the iteration
-  changed; a carried result counts as verified. The new revision gets its own tag and release;
-  the earlier release stays published as it is.
-
-*Basis: ISO §8.3.2, §8.3.6. The iteration model is a minimalQMS choice.*
+*Basis: ISO §8.3.2, §8.3.6. Passing the gates once per item is a minimalQMS choice.*
 
 ## 7a. Adopting an existing design
 A design that already exists (a CAD model, built hardware, or both) is brought under
@@ -302,7 +261,7 @@ use), §8.5.1, §8.5.5. The single short guide is a minimalQMS choice.*
 
 ## 10a. After the last gate: status and what is next
 When G4 is passed, `plan.yaml` gets `next`: one to three plain sentences on what comes next
-(the release tag, a next iteration and what it takes up, or nothing planned). The project page
+(the release tag, the change requests that are planned, or nothing planned). The project page
 and the tracker then state "Released: <PN> revision <X>, <date>", what the release covers, and
 what is next. A record that was decided at the release review but is closed by later work (a
 nonconformance corrected at the next build, a finding for the next revision) has the status
@@ -314,8 +273,8 @@ a decision.
 `02_design/future_improvements.csv` (SOP-004-A09) lists what the product could do better
 that does not have to change now: one line each (`FI-nnn`) with what was observed, where, and
 the suggestion. Lines are added whenever they come up, in a build, a test or in use. The list
-is read at G4 and is an input to the next iteration (section 7); a line that is taken up names
-the ECR or iteration, and one that is dropped says why. It has no classes or priorities.
+is read at G4 and is an input to later change requests (section 7); a line that is taken up names
+its ECR, and one that is dropped says why. It has no classes or priorities.
 Findings from a design review stay in the findings list (SOP-003 section 6a).
 *Basis: ISO §10.1, §8.3.6. The list is a minimalQMS choice.*
 

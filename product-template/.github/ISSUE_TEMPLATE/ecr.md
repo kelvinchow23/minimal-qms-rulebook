@@ -16,13 +16,30 @@ title: "ECR: <short description>"
 <!-- What should change. -->
 
 
+## Source of the change
+<!-- Tick one and name the record it comes from, where there is one (NC-002, FI-003). -->
+- [ ] Nonconformance
+- [ ] Problem in use
+- [ ] Requirement change (scope, a new or changed requirement)
+- [ ] Part not available
+- [ ] Cost
+- [ ] Improvement
+- [ ] Other:
+
 ## Reason
 <!-- The problem, requirement, finding or opportunity behind the change. -->
 
 
-## Impact
-<!-- Requirements and risks affected; units already built or parts already ordered;
-     cost or schedule. -->
+## What it affects
+<!-- By ID. Each line gets an answer, "none" included. What is listed is verified again;
+     nothing else is reopened. -->
+- Requirements (changed, added, removed):
+- Risks (always assessed; "no change" is an answer):
+- Tests to run again, or to write:
+- Parts and documents that get a new revision:
+- Units already built (left as they are, or reworked):
+- Parts already ordered or in stock:
+- Cost or schedule:
 
 
 ## Review required
@@ -30,5 +47,5 @@ title: "ECR: <short description>"
 - [ ] Formal design review (SOP-003)
 
 ## Raised from
-<!-- For example: design session, review DR-004, test failure, supplier change. -->
+<!-- Who asked, and where: design session, review DR-004, build B002, a user. -->
 
