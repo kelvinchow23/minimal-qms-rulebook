@@ -130,27 +130,35 @@ problem is corrected by a design change (SOP-001) with a review of that change, 
 a rebuild or retest. G3 is passed only when the results meet the requirements.
 *Basis: ISO §8.3.4, §8.3.5. Passing gates in quick succession is a minimalQMS choice.*
 
-## 7. After the first release
-The gates are passed once for each item: when it is released for the first time. That is the
-first iteration of a product, and later an item that was left out of it (e.g. the software)
-or a new variant (a new top assembly beside the released one, SOP-002 section 8). Such a pass
-starts at G0 from what is already released; its plan names the ECRs and future improvements
-it takes up (`addresses`), and a gate it does not affect is skipped, with the reason in
-`plan.yaml`.
+## 7. After the first release: the cycle again, as a change request
+After the first release, all further work on the product is raised as a change request (ECR,
+SOP-001 section 6): a fix, a changed or added requirement, a new risk, a replaced part, a
+variant for one user, an item that was left out of the first release (e.g. the software).
+There is no separate kind of "iteration". **An ECR is the same cycle again, for what it
+changes:**
 
-**Every change to a released design is a change request (ECR, SOP-001 section 6).** There is
-no second pass through the gates, whatever the change: a fix, a changed or added requirement,
-a new risk, a new test, a replaced part. The ECR states where the change comes from and what
-it affects; what it affects is verified again; nothing else is reopened. Several ECRs may be
-released together as one new revision.
+| Stage of the cycle | In an ECR |
+|---|---|
+| Scope and requirements (G0, G1) | Why the change is made (`source`) and what it affects (`affects`): requirements, risks, tests, parts, documents, built units. Risk is assessed every time. |
+| Design (G2) | The design change, with new revisions or part numbers (SOP-002 section 4). **Change review:** the person approves why, what is affected and the design, before anything is bought or built. |
+| Build and verify (G3) | What the change affects is built and tested again; nothing else is reopened. |
+| Release (G4) | **Release review:** the result is evaluated against what changed, the release conditions (SOP-007 section 6) are met for it, and the new revision or part is released. |
 
-Inputs to an ECR are the future improvements list (section 11), nonconformances (SOP-008),
-feedback from use and review findings deferred to a later revision.
+The size of the ECR sets how much of this a person does, not whether it is done. The agent
+proposes the size with the ECR and the person confirms it:
+- **A small change** (e.g. a variant with imperial screws for one user: a new BOM, a new part
+  number, new instructions) is carried out by the agent from start to end. The person gives
+  the two approvals, each in a line; where nothing has to be bought, built or tested, the two
+  are given together on the finished change.
+- **A large change** (a new item, a redesign) uses the gate checklists (SOP-004-A06) for what
+  it changes, and its two reviews are formal design reviews (SOP-003).
 
-A change that is not interchangeable with the released design is a new part number (SOP-002
-section 4); a different product is a new project.
+Several ECRs may be released together as one new revision. Inputs to an ECR are the future
+improvements list (section 11), nonconformances (SOP-008), feedback from use and review
+findings deferred to a later revision. A different product is a new project.
 
-*Basis: ISO §8.3.2, §8.3.6. Passing the gates once per item is a minimalQMS choice.*
+*Basis: ISO §8.3.2, §8.3.6. Running a change as the same cycle, sized to the change, is a
+minimalQMS choice.*
 
 ## 7a. Adopting an existing design
 A design that already exists (a CAD model, built hardware, or both) is brought under

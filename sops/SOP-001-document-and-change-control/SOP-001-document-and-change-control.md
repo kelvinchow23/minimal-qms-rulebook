@@ -87,9 +87,14 @@ changes after G1, and every change after release, follow steps 1 to 7.
   units, by ID. The agent proposes the list and the person confirms it. Risk is assessed on
   every ECR; the answer may be `risk: no change`, but it is written. When unsure whether
   something is affected, it is.
-- **Approval to start** (`status: in work`): the person approves the ECR, with its list,
-  before anything is bought, built or released from it (the approval is quoted on the line).
-  A document correction that affects nothing else needs only the approval of its PR.
+- **Change review** (`status: in work`): the person approves why the change is made, what it
+  affects and the design, before anything is bought or built (the approval is quoted on the
+  line). Where nothing has to be bought, built or tested, this approval and the approval of
+  the finished change are given together.
+
+A change is the design cycle again, for what it changes (SOP-004 section 7); its size sets
+how much a person does. The agent may carry out a small change from start to end, and the
+person gives the approvals.
 
 In the change itself:
 - a requirement or test the ECR affects goes back to `not verified (ECR-nnn)`, a risk to
@@ -100,8 +105,9 @@ In the change itself:
   assembly gets a new revision too, because its BOM lists each part's revision (SOP-002);
 - units already built are left as they are or reworked, each recorded in
   `builds/unit_history.csv`;
-- before the approver is asked to approve the change, the release conditions (SOP-007 section
-  6) are met for what the ECR affects, and the agent shows the result of
+- **release review:** before the approver is asked to approve the finished change, the result
+  is evaluated against what changed, the release conditions (SOP-007 section 6) are met for
+  what the ECR affects, and the agent shows the result of
   `python tools/lifecycle.py --release-check`. After the merge the new revision is tagged and
   released (SOP-002 section 5); the earlier release stays published as it is.
 *Basis: ISO §8.3.6, §8.5.6. The ECR/ECO terms, the source and affects lists, the git workflow
