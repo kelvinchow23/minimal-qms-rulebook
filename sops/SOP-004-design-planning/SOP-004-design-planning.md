@@ -286,11 +286,13 @@ a decision.
 *Basis: ISO §8.3.2, §8.3.5. The status words are a minimalQMS choice.*
 
 ## 11. Future improvements
-`02_design/future_improvements.csv` (SOP-004-A09) lists what the product could do better
-that does not have to change now: one line each (`FI-nnn`) with what was observed, where, and
-the suggestion. Lines are added whenever they come up, in a build, a test or in use. The list
-is read at G4 and is an input to later change requests (section 7); a line that is taken up names
-its ECR, and one that is dropped says why. It has no classes or priorities.
+`02_design/future_improvements.csv` (SOP-004-A09) lists changes that are not critical: what
+the product could do better that does not have to change now. One line each (`FI-nnn`) with
+what was observed, where, and the suggestion. Lines are added whenever they come up, in a
+build, a test or in use. A future improvement does not start a change by itself. The list is
+read at G4 and whenever a change request is raised (section 7): lines that fit are taken up
+while the product is being changed anyway. A line that is taken up names its ECR, and one
+that is dropped says why. It has no classes or priorities.
 Findings from a design review stay in the findings list (SOP-003 section 6a).
 *Basis: ISO §10.1, §8.3.6. The list is a minimalQMS choice.*
 
