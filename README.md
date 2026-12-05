@@ -68,9 +68,10 @@ and their records are the same at every level.
 
 If a build fails verification, you don't start over: you change the
 design, have that change reviewed, and build and test again until it passes. Once the
-units are released, what you learned becomes the starting point for the next iteration.
-Small fixes to a released design, like a hole that's slightly too small, go through a
-change request on their own without the gates. The [SOP overview](sops/README.md) has the
+units are released, every change is a change request: the same cycle again, only for what
+changes. A small one, like a hole that's slightly too small or a part that is no longer sold,
+is one request from you and one approval; the agent does the rest. Improvements that are not
+critical wait on a list and are taken up when the product is being changed anyway. The [SOP overview](sops/README.md) has the
 details.
 
 ### Humans and agents work on the same design
