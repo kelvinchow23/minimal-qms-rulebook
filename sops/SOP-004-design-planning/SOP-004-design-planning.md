@@ -18,7 +18,7 @@ before work proceeds.
 *Basis: ISO §8.3.2*
 
 ## 2. Scope
-Every product repo, from the start of a project or iteration to close-out. Day-to-day
+Every product repo, from the start of a project to close-out, and for every change after it. Day-to-day
 scheduling is outside this procedure; any tool may be used.
 
 ## 3. Stages and gates
@@ -42,10 +42,10 @@ A gate that does not apply may be skipped, with the reason stated in `plan.yaml`
 Each product chooses how much the human signs off and how much the agent does and records,
 like an agent tool's permission modes. The gates are always G0 to G4; the level sets which
 gates are passed together in one approval. Gates passed together share one date and one
-approval reference in `plan.yaml`. The level is set per iteration in `plan.yaml`
+approval reference in `plan.yaml`. The level is set per project in `plan.yaml`
 (`involvement`), and after the first release per change request on its ECR line (section 7), so each can use a different one: for example an agent-driven first
-prototype, then a human-driven iteration of the version others will build. Within an
-iteration it may change between gates through a PR, for the gates not yet passed. The design controls ISO 9001 §8.3 requires (inputs, reviews,
+prototype, then a human-driven change for the version others will build. Before the first
+release it may change between gates through a PR, for the gates not yet passed. The design controls ISO 9001 §8.3 requires (inputs, reviews,
 verification, validation, controlled changes, records) are met at every level, scaled to the
 product.
 
@@ -58,7 +58,7 @@ product.
 | Operating and service guide | One page, written by the agent from the design conversation, then from the build | The same, reviewed at G2 and at G3 + G4 | Reviewed at G2, G3 and G4 |
 | Verification | Essential functional checks only, listed in A03 | A test for each requirement (SOP-007) | Test procedures, results and release records (SOP-007) |
 | Validation | The G3 + G4 line: the first unit works in its intended use | At G3 + G4 | At G3 and G4 |
-| Changes after a gate | A PR: new revision and a worklog line | ECR as a PR (SOP-001) | ECR and ECO, deviations, NCs (SOP-001, SOP-008) |
+| Changes | Before the first release: a pull request and a worklog line, at every level. After it: a change request with one request and one approval (section 7) | After the first release: a change request with two approvals (section 7) | After the first release: a change request, each stage on its own (section 7) |
 
 At every level the agent writes only what was discussed with the human or is in the CAD and
 other sources; what was not decided is marked "not decided", never filled in. Approvals are
@@ -137,7 +137,7 @@ in `plan.yaml`.
 Gates are passed in order. Several gates may be passed in quick succession, including in
 one session, provided each gate's records and approval exist before work for the next gate
 starts. Ideas for later gates are recorded in `worklog.md` until that gate is reached.
-When verification fails, the iteration stays in the build-and-verify stage. A design
+When verification fails, the work stays in the build-and-verify stage. A design
 problem is corrected by a design change (SOP-001) with a review of that change, followed by
 a rebuild or retest. G3 is passed only when the results meet the requirements.
 *Basis: ISO §8.3.4, §8.3.5. Passing gates in quick succession is a minimalQMS choice.*
@@ -183,8 +183,8 @@ minimalQMS choice.*
 ## 7a. Adopting an existing design
 A design that already exists (a CAD model, built hardware, or both) is brought under
 minimalQMS so that it can be rebuilt and released. It passes the same gates, and `plan.yaml`
-records `origin: existing`. The aim of the first iteration is a package the unit can be
-rebuilt from, not a better design: improvements are noted for a later iteration, unless the
+records `origin: existing`. The aim of the first release is a package the unit can be
+rebuilt from, not a better design: improvements are noted as future improvements (section 11), unless the
 unit cannot be rebuilt without them.
 - **Keep what was found.** Before anything is changed, the existing state is recorded and
   kept unedited in `02_design/as_found/`: the CAD as found (a copy, or a marked version in

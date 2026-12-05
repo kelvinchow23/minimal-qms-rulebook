@@ -36,7 +36,7 @@ them is an approval.
 | How often | Whenever useful, e.g. daily or after a work session | As needed while working | At phase gates and before releasing a change (ECO) |
 | Who starts it | Agent or human | Either | Agent prepares it; the human runs it |
 | Human's answer | None needed, but questions welcome | A direction ("use the 0805 part") | **Yes / no / yes with actions**, for each item and overall |
-| Record | One line in the project log | Captured in the work log and the next review package | Review minutes, archived transcript, approval |
+| Record | One line in the project log | Captured in the work log and the next review package | Review minutes with the approval quoted |
 | Is it an approval? | No | No | **Yes** |
 
 ## Check-ins
@@ -106,10 +106,10 @@ the answer must respond to a question that names exactly what's being approved.
 
 - **Review minutes:** scope, attendees (human and agents, with which model), each
   group's disposition, findings and their dispositions, actions, the overall decision.
-- **Archived transcript,** unchanged, next to the minutes.
-- **Each approval in the minutes quotes the human's reply** and points to where it is in
-  the transcript. CI checks that the quote really exists in the transcript, so an agent
-  can't invent an approval.
+- **Each approval in the minutes quotes the human's reply,** with its date. An agent never
+  writes an approval that was not given, and the human sees the quote before merging.
+- **The session transcript** stays where the agent tool saved it, unaltered. It is not
+  committed to a public repository (SOP-001 section 7).
 - **The package and its visuals** are archived with the minutes, so a reader later sees
   what the approver saw.
 
@@ -130,7 +130,7 @@ the final step an authenticated human action, separate from anything an agent wr
 | Which reviews gate which phases | SOP-004 and the product's `gates.yaml` |
 | How agents prepare packages, run walkthroughs and log check-ins | `AGENTS.md` |
 | Package and minutes formats | SOP-003-A01 and SOP-003-A02 |
-| Checking that cited approvals exist in transcripts | CI |
+| Checking that a quoted approval was given | The human, before merging (QMS-rev A has no automatic checks) |
 
 ## Tools to look at (not decided)
 

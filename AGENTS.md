@@ -73,10 +73,13 @@ QMS-rev-A"), each step asked for separately (SOP-001 sections 5 and 6). The step
 3. **Release pull request,** dated the day it is merged, never earlier:
    - every SOP header: `status: released`, with the date;
    - `CHANGELOG.md`: the "Unreleased" heading becomes the release name and date;
+   - `README.md` (Status) and `docs/ROADMAP.md`: say what is released and what is not;
    - this file: the bootstrap section is removed.
 4. **Tags,** after the merge, on the merge commit: `QMS-rev-A` and the version number the
    template tool reads (`1.0.0`), with a GitHub Release that carries the changelog entry. The
-   playbook gets the tag `QMS-rev-A` the same day. The parts library is not tagged.
+   playbook gets the tag `QMS-rev-A` the same day. The parts library is not tagged. Both tags
+   are annotated, and `QMS-rev-A` is made first, then `1.0.0`: in another order the template
+   tool can record `QMS-rev-A` in place of `1.0.0`.
 5. **Check the release.** `copier copy` with no version named gives a project whose
    `plan.yaml` says `qms_rev: "1.0.0"`.
 6. **After the release** `main` holds work toward the next revision. A correction to a

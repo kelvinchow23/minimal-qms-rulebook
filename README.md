@@ -16,8 +16,8 @@ matters. A lot of it is overhead.
 The idea here is to hand that overhead to agents. They work on the CAD, the PCB and part
 selection with you, and they take care of the admin around it: change requests, review
 packages, minutes, purchase lists and build records. The cross-checking that used to take
-an afternoon of flipping between spreadsheets runs automatically whenever something
-changes. You stay in charge of the design, and you sign off on every decision.
+an afternoon of flipping between spreadsheets is done by the agent whenever something
+changes, and you see the result before you approve. You stay in charge of the design, and you sign off on every decision.
 
 There are eight procedures, each about a page long, and they follow ISO 9001
 ([how they map to the standard](docs/ISO9001-MAP.md)).
@@ -64,7 +64,7 @@ before moving on. How often you are asked depends on the involvement level you c
 project: at **agent-driven** the agent drafts scope, requirements and design with you and you
 approve once before anything is ordered, then once more when the first unit works; at
 **balanced** you approve three times; at **human-driven** you approve at every gate. The gates
-and their records are the same at every level.
+are the same at every level; the lighter levels keep lighter records.
 
 If a build fails verification, you don't start over: you change the
 design, have that change reviewed, and build and test again until it passes. Once the
@@ -91,13 +91,14 @@ what's being approved. Agents never approve anything themselves. There's more in
 
 ### The CAD tools own the design
 
-The design lives in your CAD tools. At release, the BOMs are exported into the project
-repo along with the CAD version they came from, and checked against the part data.
+The design lives in your CAD tools. Before the design is approved for build, the BOM is read
+out of the CAD into the project repo with the CAD version it came from, and checked against
+the part data.
 
 ### Only as much process as the risk calls for
 
-Critical parts are traced unit by unit, bulk hardware by the order it came from, and
-consumables not at all. Procedures are written just before they're first needed, not
+Critical parts are inspected when they arrive. Which purchase went into which unit is
+recorded only where a product needs it. Procedures are written just before they're first needed, not
 ahead of time.
 
 ## Why git?

@@ -180,11 +180,12 @@ The variant, software and tag rules are a minimalQMS choice.*
   read from the CAD tools. Columns: ref (the callout used in the assembly instruction), PN,
   rev (custom parts), description, category (`Custom (part)`, `Custom (assembly)` or `OTS`),
   class, what must match (section 4), qty, unit in capitals (`EA`), and for OTS parts the manufacturer, manufacturer PN, supplier,
-  supplier PN, link, price, and the unit and line cost in CAD, so the purchaser can order from it
-  alone. Column names: `ref`, `internal_pn`, `rev`, `description`, `category`, `purchasing` (section 6),
-  `qty`, `unit`, `manufacturer`, `manufacturer_pn`, `supplier`, `supplier_pn`, `link`,
-  `unit_price`, `pack_qty`, `currency`, `unit_cost_cad`, `line_cost_cad`, `price_date`, `notes`. No
-  blank cells: `-` where a field does not apply. Ordering data is copied into each
+  supplier PN, link and price with its date, so the purchaser can order from it
+  alone. Column names (SOP-002-A02): `ref`, `internal_pn`, `rev`, `description`, `category`, `class`,
+  `match`, `match_check`, `qty`, `unit`, `manufacturer`, `manufacturer_pn`, `supplier`,
+  `supplier_pn`, `link`, `unit_price`, `pack_qty`, `currency`, `price_date`, `cad_source`,
+  `notes`. A cell that does not apply is left empty or holds `-`. The cost per unit in CAD is
+  worked out from these columns (the parts library's `bom_cost.py`), not stored. Ordering data is copied into each
   product; the OTS library is the source when a team keeps one.
 - OTS library: `parts/CCC.csv` (one file per prefix, with each PN's approved `alternates`),
   `categories.csv` and `projects.csv`.
