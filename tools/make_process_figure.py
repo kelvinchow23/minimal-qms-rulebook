@@ -123,12 +123,12 @@ def main(out):
     ax.text((dx + bx) / 2, Y + 2.0, "fails verification: change the design, review the change, build and test again",
             ha="center", va="center", fontsize=10.8, color=BACK, fontweight="bold")
 
-    # ---- loop: next iteration
+    # ---- loop: after release, a change request runs the cycle again
     ex, sx, yb = gate_x(4), stage_x(0) + W / 2, Y - 2.35
     ax.plot([ex, ex, sx], [Y - 1.75, yb, yb], color=MUTED, lw=1.8, solid_joinstyle="round", zorder=2)
     ax.add_patch(FancyArrowPatch((sx, yb), (sx, Y - H / 2 - 0.05), arrowstyle="-|>", mutation_scale=14,
                                  lw=1.8, color=MUTED, zorder=2))
-    ax.text((sx + ex) / 2, yb, "next iteration: lessons learned become change requests", ha="center",
+    ax.text((sx + ex) / 2, yb, "after release: every change is a change request, the same cycle again for what it changes", ha="center",
             va="center", fontsize=10.8, color=MUTED, fontweight="bold", bbox=dict(fc="white", ec="none", pad=4),
             zorder=3)
 
@@ -139,7 +139,7 @@ def main(out):
     ax.text(left + 0.3, LANE_TOP + LANE_H / 2 + 0.52, "Involvement level", ha="left", va="center", fontsize=14,
             fontweight="bold", color=INK)
     ax.text(left + 4.2, LANE_TOP + LANE_H / 2 + 0.5,
-            "chosen per iteration: how much the agent does and records, and how many approvals you give",
+            "chosen per project and per change: how much the agent does and records, and how many approvals you give",
             ha="left", va="center", fontsize=11, color=MUTED)
     for n, (name, count, bars) in enumerate(LEVELS):
         y = LANE_TOP - n * LANE_STEP

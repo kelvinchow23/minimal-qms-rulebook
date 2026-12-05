@@ -55,7 +55,9 @@ required:
 
 ## 6. Closure
 Close the NC when the disposition is complete and any corrective action is verified as
-effective. Gate G4 is not passed while any NC affecting the build has no disposition.
+effective. Gates G3 and G4 are not passed while any NC affecting the build has no disposition (SOP-007
+section 6). An NC that is decided, with a corrective action that waits for a later build, has
+the status `later: <what closes it>`.
 *Basis: ISO §8.7.2, §10.2.2*
 
 ## Appendices

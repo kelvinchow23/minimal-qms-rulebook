@@ -12,18 +12,20 @@ worklog.md                      SOP-003  check-ins and notable working decisions
 00_planning/
   plan.yaml                     SOP-004  gates: target and actual dates
   scorecard.csv                 SOP-004  agent and human time per activity, per iteration
+  ecrs.csv                      SOP-001  ECR-nnn: every change request after the first release
   gates.yaml                    SOP-004  what each gate requires
 01_requirements/
   requirements.yaml             SOP-004  REQ-nnn with verification method
   risks.csv                     SOP-004  RISK-nnn (lightweight FMEA)
 02_design/
-  reviews/DR-nnn/               SOP-003  package, minutes, transcript, visuals
+  reviews/DR-nnn/               SOP-003  package, minutes, visuals (no raw session transcript: SOP-001 section 7)
   reviews/findings.csv          SOP-003  every finding about the product, with its decision (F-nnn)
   as_found/                     SOP-004  adopted designs only: the design as found (CAD
                                          copy, documents, photos if any), kept unedited, and
                                          inventory.csv (SOP-004-A07)
   build_document/               SOP-006  sources of each build document: steps, pictures,
                                          bom.csv, inspection_checks.csv, CAD/ECAD exports
+  build_document/redlines.csv   SOP-004  RL-nnn: fixes to the build document found while building
   test_procedures/TP-nnn.md     SOP-007  test procedure and analysis sources, test tools
   software/                     SOP-004  software and firmware source
   future_improvements.csv       SOP-004  FI-nnn: what could be better and can wait
@@ -47,6 +49,10 @@ purchasing/
   requisitions/<order_ref>.csv  SOP-005  purchasing upload files as submitted
 builds/B00n/
   build.yaml                    SOP-006  build header and unit list
+  traveller_<unit>.csv          SOP-006  the filled build traveller (appendix A04), one per unit: the
+                                         A04 CSV as issued, with its `serial_number` row filled in and
+                                         one row per check under the header row that starts `stage`.
+                                         The tracker reads every `traveller*.csv` in the folder
   order_sheet.md                SOP-005  what to order: one req per supplier, totals, stock
   parts_plan.csv                SOP-005  per part: needed, from stock, to order, made in house
   stock.csv, extras.csv         SOP-005  stock counted for the build (pn, qty_on_hand, source);
@@ -158,7 +164,7 @@ changes them changes them here.
 | Item | Default | Example |
 |---|---|---|
 | File | `<PN>_<short-name>_rev_<X>.<ext>` | `PRX-0004_lid_rev_B.step` |
-| Output folder (several files of one release) | `<PN>_rev<X>_<short-name>/` | `03_build_package/electronics/PRX-0002_revB_driver-pcb/` |
+| Output folder (several files of one release) | `<PN>_rev<X>_<short-name>/` | `02_design/build_document/make_files/PRX-0002_revB_driver-pcb/` |
 | Build document | `<PN>_assembly_instructions_rev_<X>.pdf` (the assembly instruction) | `PRX-A-0001_assembly_instructions_rev_B.pdf` |
 | Build document appendix | `<PN>-A<nn>_<short-name>_rev_<X>.<ext>` (A01 BOM, A02 make files, A03 inspection and test procedures, A04 build traveller, A05 incoming inspection record, A06 software; A07 on as needed). Each appendix's title says what it is, e.g. "A04 Build traveller (one per unit)". Forms to be filled (A04, A05) also come as CSV, for an agent or a spreadsheet; the filled copy is kept in `builds/B00n/` | `PRX-A-0001-A02_make_files_rev_B.zip` |
 | Git tag | `<PN>-rev<X>` | `PRX-0002-revB` |

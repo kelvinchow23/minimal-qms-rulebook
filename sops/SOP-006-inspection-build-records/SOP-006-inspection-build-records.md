@@ -53,7 +53,7 @@ was built from (the git commit and CAD version), the assembler and the date, and
 of the test), each with pass or fail, initials, date, comments and an NC number, ending with a
 build-complete signature. Incoming inspection is not on the traveller: it is per delivery, not
 per unit. If anything fails, the builder marks it, writes what they saw, stops work on that
-unit or part and tells the quality lead, who raises an NC (SOP-008). The completed traveller (or a photo of it) is kept in `builds/B00n/`. Release
+unit or part, and an NC is raised the same day by whoever found it or by the agent (SOP-008). The completed traveller (or a photo of it) is kept in `builds/B00n/`. Release
 remains a separate decision (SOP-007).
 
 The appendices share the build document's revision and date. Any change to any appendix is a

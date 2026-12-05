@@ -76,7 +76,7 @@ exported before the review; the operating and service guide in outline. Software
 ## G3 Verified
 
 **Records:** `build.yaml`, the travellers and `test_results.csv` for each build (`trace.csv`
-and `inspection.csv` only where kept, SOP-006); the released build document and its tag; the completed operating and service guide.
+and `inspection.csv` only where kept, SOP-006); the build document set to Released in the release pull request (its tag follows the approval); the completed operating and service guide.
 
 **Questions**
 - [ ] Has every requirement verified by test been tested on every unit, or on the agreed
@@ -99,7 +99,8 @@ and `inspection.csv` only where kept, SOP-006); the released build document and 
       to be released match it (or are the differences recorded)?
 - [ ] Release conditions: does `python tools/lifecycle.py --release-check` report that nothing
       blocks the release (SOP-007 section 6)? Has the person seen the result?
-- [ ] Release: is the build document set to Released, and tagged `<PN>-rev<X>`?
+- [ ] Release: is the build document set to Released in the pull request this review approves? The
+      tag `<PN>-rev<X>` follows the approval and the merge, on the person's word (SOP-002 section 5).
 - [ ] Cost: were prices refreshed, and is the BOM cost per unit stated in the README with
       its date and any parts on request (SOP-005 section 6)? The cost is with every part
       bought new; say so if a build took parts from stock.
