@@ -78,8 +78,39 @@ Update everything that cites a changed item in the same change.
 A design approved for build but not yet released (SOP-002 section 5) changes without an
 ECR: a pull request approved by the approver, with the reason in the PR. Requirements
 changes after G1, and every change after release, follow steps 1 to 7.
-*Basis: ISO §8.3.6, §8.5.6. The ECR/ECO terms, git workflow and merge rule are a
-minimalQMS choice.*
+
+**A change to a released design.** The ECR line also records:
+- **Source** (`source`): `nonconformance`, `problem in use`, `requirement change`,
+  `part not available`, `cost`, `improvement` or `other`, with the ID of the record it comes
+  from where there is one (`NC-002`, `FI-003`).
+- **What it affects** (`affects`): the requirements, risks, tests, parts, documents and built
+  units, by ID. The agent proposes the list and the person confirms it. Risk is assessed on
+  every ECR; the answer may be `risk: no change`, but it is written. When unsure whether
+  something is affected, it is.
+- **Involvement** (`involvement`): the level the ECR runs at (SOP-004 section 3a and 7). It
+  sets how many approvals there are. At `agent-driven`, the default, the person's request is
+  the go-ahead (quoted on the line, `status: in work`), the agent carries out the whole
+  change, and the person looks over every change in one pull request and approves once.
+
+A change is the design cycle again, for what it changes (SOP-004 section 7), but its stages
+are not approved one at a time.
+
+In the change itself:
+- a requirement or test the ECR affects goes back to `not verified (ECR-nnn)`, a risk to
+  `open (ECR-nnn)`, and each is verified or closed again before the change is merged. A
+  requirement or risk the ECR adds starts there. Everything else keeps its result and is not
+  verified again;
+- each part and document that changes gets a new revision; the others keep theirs. The top
+  assembly gets a new revision too, because its BOM lists each part's revision (SOP-002);
+- units already built are left as they are or reworked, each recorded in
+  `builds/unit_history.csv`;
+- before the approver is asked to approve the finished change, the result
+  is evaluated against what changed, the release conditions (SOP-007 section 6) are met for
+  what the ECR affects, and the agent shows the result of
+  `python tools/lifecycle.py --release-check`. After the merge the new revision is tagged and
+  released (SOP-002 section 5); the earlier release stays published as it is.
+*Basis: ISO §8.3.6, §8.5.6. The ECR/ECO terms, the source and affects lists, the git workflow
+and the merge rule are a minimalQMS choice.*
 
 ## 7. Approval evidence
 An approval is valid only when the record shows:

@@ -7,7 +7,9 @@ against `gates.yaml`. **Questions** are answered in the review; the agent uses t
 prepare the review package (SOP-003) and asks them during the stage, so that they are
 answered as the work happens rather than at the gate.
 
-For a later iteration, answer each question for what the iteration changes.
+After the first release, work is raised as a change request, which is the same cycle again
+for what it changes (SOP-004 section 7). A human-driven change answers each question below
+for what it changes; an agent-driven one needs only the ECR line and its one approval.
 
 Before any gate: every line of the findings list (`02_design/reviews/findings.csv`, SOP-003
 section 6a) raised so far is decided or deferred.
@@ -23,7 +25,8 @@ section 6a) raised so far is decided or deferred.
 - [ ] What is in scope, and what is explicitly out?
 - [ ] What is made in-house, and what is bought?
 - [ ] Who approves, and who builds?
-- [ ] For a new iteration: which ECRs and future improvements does it address?
+- [ ] For a human-driven change to a released product: which release does it build on, and
+      which ECR is it?
 - [ ] For an existing design being adopted (SOP-004 section 7a): what exists and where (CAD,
       built units, documents), what is missing, and is the design as found kept unedited?
       Is the as-found inventory started?
@@ -67,8 +70,8 @@ exported before the review; the operating and service guide in outline. Software
 - [ ] For an adopted design: does every inventory line end as a BOM line, a make file or
       "not needed"? Is any part needed for the rebuild still not identified or no longer
       available? Are differences between the unit and the CAD decided?
-- [ ] For a later iteration: what changed since the last release, does it affect units
-      already built, and is each change a new revision or a new part (SOP-002)?
+- [ ] For a human-driven change to a released product: is everything it affects on the ECR's list,
+      and is each change a new revision or a new part (SOP-002)?
 
 ## G3 Verified
 
@@ -130,7 +133,7 @@ and service guide issued, `future_improvements.csv`, `scorecard.csv`.
 - [ ] Would the approver, reading only the project page and the tracker, see that the product
       is released, with nothing open that looks like a blocker?
 - [ ] What went well, what went wrong, and where was the AI wrong?
-- [ ] What should the next iteration change? Is each in the future improvements list, or
+- [ ] What should change next? Is each in the future improvements list, or
       raised as an ECR?
 - [ ] Does each released unit go out with the operating and service guide?
 - [ ] Where did the human time go, according to the scorecard?

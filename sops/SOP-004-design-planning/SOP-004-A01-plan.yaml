@@ -5,7 +5,7 @@ origin: new                 # new, or existing: an existing design being adopted
 qms_rev: QMS-rev-A          # the minimalQMS release this product is run under
 goal: "<one or two sentences>"
 problem: "<what problem it solves, and for whom>"
-addresses: []                # a later iteration: the ECRs and future improvements it takes up, by ID
+addresses: []                # after the first release: the ECRs in work, by ID
 scope:
   in: []
   out: []

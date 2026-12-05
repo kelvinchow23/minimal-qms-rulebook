@@ -87,7 +87,7 @@ these is open. Each is closed, or decided by a named person at the release revie
 | Nonconformance | without a disposition | a disposition; a corrective action for a later build is `later:` |
 | Review | waiting for a decision | the person's decision, quoted |
 | Review finding | `open`, or needing a decision | accepted and done, rejected with a reason, or `later: <what closes it>` |
-| Change request the iteration takes up | `open` | approved and merged, rejected, or superseded |
+| Change request being released | `open` or `in work` | approved and merged, rejected, or superseded |
 | Redline | `open` | `incorporated` in the released documents |
 | Deviation | not approved | approval by a named person |
 | Document a person follows | with no statement of how far a person checked it | the person's own words, or the mark "Not reviewed by a person" |

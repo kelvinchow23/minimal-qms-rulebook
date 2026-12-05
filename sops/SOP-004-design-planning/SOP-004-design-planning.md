@@ -43,7 +43,7 @@ Each product chooses how much the human signs off and how much the agent does an
 like an agent tool's permission modes. The gates are always G0 to G4; the level sets which
 gates are passed together in one approval. Gates passed together share one date and one
 approval reference in `plan.yaml`. The level is set per iteration in `plan.yaml`
-(`involvement`), so each iteration can use a different one: for example an agent-driven first
+(`involvement`), and after the first release per change request on its ECR line (section 7), so each can use a different one: for example an agent-driven first
 prototype, then a human-driven iteration of the version others will build. Within an
 iteration it may change between gates through a PR, for the gates not yet passed. The design controls ISO 9001 §8.3 requires (inputs, reviews,
 verification, validation, controlled changes, records) are met at every level, scaled to the
@@ -130,19 +130,43 @@ problem is corrected by a design change (SOP-001) with a review of that change, 
 a rebuild or retest. G3 is passed only when the results meet the requirements.
 *Basis: ISO §8.3.4, §8.3.5. Passing gates in quick succession is a minimalQMS choice.*
 
-## 7. Iterations
-Development repeats in iterations. Each iteration starts at G0 from the last released
-revisions and passes the gates again.
-- **Inputs:** the future improvements list (section 11), nonconformances (SOP-008), feedback from use, and open
-  ECRs. G0 records which ECRs the iteration covers.
-- **Scope of each gate:** only what the iteration changes. A gate the iteration does not
-  affect is skipped, with the reason in `plan.yaml`. Review packages cover the changes since
-  the last release.
-- **Plan:** each iteration has its own `plan.yaml` entry (`iteration: n`).
-- **Between iterations:** a change to a released design that does not justify an iteration
-  follows SOP-001 alone (ECR, review, new revision) without gates.
+## 7. After the first release: the cycle again, as a change request
+After the first release, all further work on the product is raised as a change request (ECR,
+SOP-001 section 6): a fix, a changed or added requirement, a new risk, a replaced part, a
+variant for one user, an item that was left out of the first release (e.g. the software).
+There is no separate kind of "iteration". **An ECR is the same cycle again, for what it
+changes:**
 
-*Basis: ISO §8.3.2, §8.3.6. The iteration model is a minimalQMS choice.*
+| Stage of the cycle | In an ECR |
+|---|---|
+| Scope and requirements (G0, G1) | Why the change is made (`source`) and what it affects (`affects`): requirements, risks, tests, parts, documents, built units. Risk is assessed every time. |
+| Design (G2) | The design change, with new revisions or part numbers (SOP-002 section 4). |
+| Build and verify (G3) | What the change affects is built and tested again; nothing else is reopened. |
+| Release (G4) | The result is evaluated against what changed, the release conditions (SOP-007 section 6) are met for it, and the new revision or part is released. |
+
+**The stages are not approved one at a time.** Each ECR runs at an involvement level (section
+3a), recorded on its line; the level sets how many approvals there are, as it does for the
+first release. The agent proposes the level and the person may change it.
+
+- **Agent-driven** (the default for a change): one request and one approval. The person asks
+  for the change in a sentence ("this user needs imperial screws", "this part is obsolete,
+  find another source"); those words, quoted on the ECR line, are the go-ahead. The agent
+  raises the ECR and carries out the whole cycle: the affected list and the risk assessment,
+  the design change, new revisions or part numbers, the BOM, the instructions, the checks.
+  It brings everything in one pull request with a summary of every change. The person looks
+  over all of it and approves once. Where something must be ordered or a unit built to show
+  the change works, that approval comes before the order, and the result is closed with one
+  recorded line, as for G3 + G4 in section 3a.
+- **Balanced:** two approvals: why, what is affected and the design; then the verified result.
+- **Human-driven:** each stage on its own, with formal design reviews (SOP-003) and the gate
+  checklists (SOP-004-A06) for what the change affects.
+
+Several ECRs may be released together as one new revision. Inputs to an ECR are the future
+improvements list (section 11), nonconformances (SOP-008), feedback from use and review
+findings deferred to a later revision. A different product is a new project.
+
+*Basis: ISO §8.3.2, §8.3.6. Running a change as the same cycle, sized to the change, is a
+minimalQMS choice.*
 
 ## 7a. Adopting an existing design
 A design that already exists (a CAD model, built hardware, or both) is brought under
@@ -253,7 +277,7 @@ use), §8.5.1, §8.5.5. The single short guide is a minimalQMS choice.*
 
 ## 10a. After the last gate: status and what is next
 When G4 is passed, `plan.yaml` gets `next`: one to three plain sentences on what comes next
-(the release tag, a next iteration and what it takes up, or nothing planned). The project page
+(the release tag, the change requests that are planned, or nothing planned). The project page
 and the tracker then state "Released: <PN> revision <X>, <date>", what the release covers, and
 what is next. A record that was decided at the release review but is closed by later work (a
 nonconformance corrected at the next build, a finding for the next revision) has the status
@@ -265,8 +289,8 @@ a decision.
 `02_design/future_improvements.csv` (SOP-004-A09) lists what the product could do better
 that does not have to change now: one line each (`FI-nnn`) with what was observed, where, and
 the suggestion. Lines are added whenever they come up, in a build, a test or in use. The list
-is read at G4 and is an input to the next iteration (section 7); a line that is taken up names
-the ECR or iteration, and one that is dropped says why. It has no classes or priorities.
+is read at G4 and is an input to later change requests (section 7); a line that is taken up names
+its ECR, and one that is dropped says why. It has no classes or priorities.
 Findings from a design review stay in the findings list (SOP-003 section 6a).
 *Basis: ISO §10.1, §8.3.6. The list is a minimalQMS choice.*
 
