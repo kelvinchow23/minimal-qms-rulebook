@@ -49,7 +49,15 @@ Each controlled document's header states its ID, title, revision (A, B …) and 
 are drafts. Exports are uncontrolled unless generated from a tagged release. External
 documents (standards, datasheets, supplier specifications) are listed with the version
 used.
-*Basis: ISO §7.5.2, §7.5.3*
+
+**Releases of minimalQMS.** The procedures, their appendices and the product template are
+released together, by a person, as `QMS-rev-A`, `QMS-rev-B`, ... The release is a tag on the
+rulebook, and the playbook gets the same tag on the same day. Each release also carries a
+version number, because the template tool reads only those: `1.0.0` for rev A, `2.0.0` for
+rev B, and `1.0.1` for a correction to rev A, which is made on a branch from its tag. Between
+releases `main` holds work toward the next revision: a project is never created from, or
+updated to, `main` (SOP-004 section 4). What each release contains is in `CHANGELOG.md`.
+*Basis: ISO §7.5.2, §7.5.3. The tag names and version numbers are a minimalQMS choice.*
 
 ## 6. Change procedure
 1. **Request.** Raise an ECR stating what should change and why: one line in the product's

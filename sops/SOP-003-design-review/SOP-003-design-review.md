@@ -51,9 +51,10 @@ contains:
 Keep the review short enough to be read. Every decision is pre-filled with the agent's
 recommendation and a one-line reason, so the approver corrects instead of composing. The
 package shows at most five findings that matter; the rest are in the findings list. Findings
-about minimalQMS itself are not in a product review (section 6a). At the agent-driven and
-balanced levels the package and the minutes are one file, `DR-nnn/review.md` (SOP-004
-section 3a).
+about minimalQMS itself are not in a product review (section 6a). At the balanced
+level the package and the minutes are one file, `DR-nnn/review.md`. At the agent-driven level
+there is no review record: the design history is in `worklog.md`, and each approval is quoted
+in `plan.yaml` (SOP-004 section 3a).
 
 **Review copy.** The approver may read and comment on a copy of the package in a tool that
 allows comments (a shared document). The record stays in the repository: the package as
@@ -93,7 +94,7 @@ Every finding about the product is kept in one list, `02_design/reviews/findings
 (SOP-003-A04), whatever raised it: a review, an independent check, a build, a test, or the
 as-found inventory of an adopted design (SOP-004 section 7a). Each line has an ID (`F-nnn`),
 the date, where it came from, the finding, the agent's recommendation with a one-line reason,
-the human's decision (accept, reject with a reason, or defer to a named gate or iteration),
+the human's decision (accept, reject with a reason, or defer to a named gate or a later change),
 who decided, the status, and the record that holds the detail.
 - The agent adds lines and recommendations. Only the human decides.
 - A gate approval is not asked while a line raised before that gate is undecided: each is
