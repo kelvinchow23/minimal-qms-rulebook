@@ -33,7 +33,7 @@ names may differ from the GitHub names (e.g. this repo may be cloned as `mini-qm
 
 | Repo | What to read there |
 |---|---|
-| `minimal-qms-rulebook` (this repo) | `docs/INTERFACES.md`: the authority on shared names, IDs, columns and the product repo layout. `docs/ROADMAP.md`: what is planned. `sops/`: the procedures. |
+| `minimal-qms-rulebook` (this repo) | `docs/INTERFACES.md`: the authority on shared names, IDs, columns and the product repo layout. `CHANGELOG.md`: what each release contains and what is not in it yet. `sops/`: the procedures. |
 | `minimal-qms-parts-library` | OTS parts (`parts/CCC.csv`), project codes (`projects.csv`), part number allocation and purchasing tools (`tools/`). |
 | `minimal-qms-parts-library-private` | Private OTS parts (organization-only, or non-public prices), numbers from 5001. Read by the public library's tools when cloned beside it. Not every user has it. Never copy its contents into a public repo. |
 | `minimal-qms-playbook` | Public work instructions and agent skills, `skills/<name>/SKILL.md` (Fusion, Onshape, KiCad, assembly instructions, purchasing). Read the relevant skill before doing that kind of work. |
@@ -75,7 +75,7 @@ QMS-rev-A"), each step asked for separately (SOP-001 sections 5 and 6). The step
 3. **Release pull request,** dated the day it is merged, never earlier:
    - every SOP header: `status: released`, with the date;
    - `CHANGELOG.md`: the "Unreleased" heading becomes the release name and date;
-   - `README.md` (Status) and `docs/ROADMAP.md`: say what is released and what is not;
+   - `README.md` (Status): says what is released and what is not;
 4. **Tags,** after the merge, on the merge commit: `QMS-rev-A` and the version number the
    template tool reads (`1.0.0`), with a GitHub Release that carries the changelog entry. The
    playbook gets the tag `QMS-rev-A` the same day. The parts library is not tagged. Both tags
