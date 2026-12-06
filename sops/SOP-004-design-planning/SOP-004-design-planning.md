@@ -248,7 +248,9 @@ passed. G2 freezes
 the hardware: what must be bought and made. Software and firmware that only run on the
 finished unit stay a versioned draft in `02_design/software/` through G2 and are released
 (appendix A06) once they pass their tests, at G3 at the latest; a change before then is a
-version bump, not an assembly revision. A02 also carries a backup of the CAD in its native
+version bump, not an assembly revision. From G3, A02 also carries the sliced plates (e.g. 3MF) that the verified units were printed
+from, with their printer model, material and profile in the A02 README, so a later build
+prints the parts the same way. A02 also carries a backup of the CAD in its native
 format (e.g. Fusion `.f3d` for each custom part) and the top assembly as STEP, so the design
 survives losing access to the CAD tool's cloud; the CAD versions are recorded in the A02
 README and the review minutes. Design sources remain in `02_design/`. Large binary files are stored with Git LFS. The

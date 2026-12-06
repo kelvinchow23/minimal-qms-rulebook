@@ -38,6 +38,9 @@ LSN-A-0001 revision A, released 2026-12-04).
 **Product template** (`copier copy gh:kelvinchow23/minimal-qms-rulebook <folder>`)
 
 - The repository layout, every form, the agent instructions (`AGENTS.md`) and the project page.
+- Building more units of a released product: someone clones the repository and asks the agent,
+  which walks them through ordering, printing from the released plates, building, testing and
+  releasing each unit (the playbook's `build-more-units` skill).
 - `tools/lifecycle.py`: the project tracker, a page written from the records, with the gate
   timeline, what needs a decision, requirements and risks, builds, a change in progress, and
   the release check (`--release-check`).

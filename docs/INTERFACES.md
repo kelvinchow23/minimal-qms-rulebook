@@ -32,7 +32,8 @@ worklog.md                      SOP-003  check-ins and notable working decisions
 03_build_package/               SOP-004  the build documents only, flat (no subfolders)
   <PN>_assembly_instructions_rev_<X>.pdf               SOP-006  build document: the assembly instruction
   <PN>-A01_bom_rev_<X>.csv       SOP-002  appendix: BOM for ordering
-  <PN>-A02_make_files_rev_<X>.zip SOP-004 appendix: STL/3MF, drawings, Gerbers (with CAD version)
+  <PN>-A02_make_files_rev_<X>.zip SOP-004 appendix: STL, drawings, Gerbers (with CAD version); from G3
+                                         the sliced plates (3MF) the verified units were printed from
   <PN>-A03_test_rev_<X>.pdf SOP-006/007 appendix: incoming, in-process and
                                          final checks, test procedures, analyses
   <PN>-A04_traveller_rev_<X>.pdf/.csv SOP-006 appendix: build traveller, one per unit
