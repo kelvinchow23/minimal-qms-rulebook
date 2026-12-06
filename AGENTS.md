@@ -89,8 +89,10 @@ of date.
    yourself.
 9. **Work on the current gate only.** Know which gate the project is at (`plan.yaml`).
    Exploring, researching and discussing later work is fine; acting on it is not. Do not
-   register a project before G0, choose parts or allocate part numbers before the design
-   stage (after G1), order anything before the G2 approval, or release (tag) a design before it passes G3. Record ideas for later
+   register a project before G0, allocate custom part or assembly numbers before the design
+   stage (after G1), order anything before the G2 approval, or release (tag) a design before it passes G3.
+   Off-the-shelf parts are not tied to a gate: one may be added to the OTS library, with its
+   part number and its model, at any time. Record ideas for later
    gates in `worklog.md` and bring them up when that gate's work starts. Gates may be
    passed quickly, even several in one session, but always in order, each with its record
    and approval. During each stage, ask the human the questions in that gate's checklist
