@@ -1,7 +1,6 @@
 # SOP-004-A01 Development plan (appendix to SOP-004; revised with it)
 product: PRX-A-0001        # top-level part number
 involvement: agent-driven  # agent-driven, balanced or human-driven (SOP-004 section 3a)
-iteration: 2
 origin: new                 # new, or existing: an existing design being adopted (SOP-004 section 7a)
 qms_rev: "1.0.0"            # the minimalQMS release this product runs under (1.0.0 is QMS-rev-A); written by the template tool
 goal: "<one or two sentences>"

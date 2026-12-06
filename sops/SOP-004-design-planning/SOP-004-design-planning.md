@@ -53,11 +53,12 @@ product.
 |---|---|---|---|
 | Gates passed together | **G0 + G1 + G2** in one approval of the build package, before anything is ordered; **G3 + G4** closed with one recorded line once the first unit works in its intended use | **G0 + G1**, then **G2**, then **G3 + G4** | Each gate on its own (section 3) |
 | Requirements | 3 to 6 essential functions in `requirements.yaml`, each with how it is checked | Requirements and a short `risks.csv` | Full requirements, `risks.csv`, independent review |
-| Design history | `worklog.md`: decisions and their reasons, written with the human as the work happens | `worklog.md` and one review record per gate (package and minutes in one file) | Review package and minutes per gate (SOP-003) |
-| Build document | Instructions, A01 BOM, A02 make files, A04 traveller | The same, plus test procedures in A03 | The same, plus incoming inspection (A05) and traceability where required |
+| Design history | `worklog.md`: decisions and their reasons, written with the human as the work happens; each approval quoted in `plan.yaml`; no review record | `worklog.md` and one review record per gate (package and minutes in one file) | Review package and minutes per gate (SOP-003) |
+| Build document | Instructions, A01 BOM, A02 make files, A03 with the essential checks, A04 traveller | The same, with a test procedure for each requirement in A03 | The same, plus incoming inspection (A05) and traceability where required |
 | Operating and service guide | One page, written by the agent from the design conversation, then from the build | The same, reviewed at G2 and at G3 + G4 | Reviewed at G2, G3 and G4 |
 | Verification | Essential functional checks only, listed in A03 | A test for each requirement (SOP-007) | Test procedures, results and release records (SOP-007) |
 | Validation | The G3 + G4 line: the first unit works in its intended use | At G3 + G4 | At G3 and G4 |
+| Release record | The G3 + G4 line; `release.yaml` only for a unit that goes to someone else | `release.yaml` for every unit (SOP-007) | `release.yaml` for every unit (SOP-007) |
 | Changes | Before the first release: a pull request and a worklog line, at every level. After it: a change request with one request and one approval (section 7) | After the first release: a change request with two approvals (section 7) | After the first release: a change request, each stage on its own (section 7) |
 
 At every level the agent writes only what was discussed with the human or is in the CAD and
@@ -217,8 +218,10 @@ unit cannot be rebuilt without them.
 minimalQMS choice.*
 
 ## 8. Scorecard
-Each iteration has a scorecard (`00_planning/scorecard.csv`, SOP-004-A05), compiled by the
-agent at G4 from the time entries in `worklog.md`. For each activity it shows the agent's
+Each project has a scorecard (`00_planning/scorecard.csv`, SOP-004-A05), compiled by the
+agent at G4 from the time entries in `worklog.md`. Its first column (`work`) names the piece
+of work a row belongs to: `first release`, or `ECR-nnn` for a change request, whose rows are
+added when it is released. A change request's approval is quoted on its line in `ecrs.csv`. For each activity it shows the agent's
 time, the human's hands-on time, and the human's estimate of the time the activity would
 have taken without agents. Only time spent on the product counts: time spent on the QMS
 itself is entered apart in `worklog.md` (SOP-003 section 7) and is not a scorecard row. The
@@ -318,7 +321,7 @@ and change only through a revision of this SOP.
 | SOP-004-A02 | Gate requirements | [SOP-004-A02-gates.yaml](SOP-004-A02-gates.yaml) | `00_planning/gates.yaml` |
 | SOP-004-A03 | Requirements | [SOP-004-A03-requirements.yaml](SOP-004-A03-requirements.yaml) | `01_requirements/requirements.yaml` |
 | SOP-004-A04 | Risk list (simplified FMEA) | [SOP-004-A04-risks.csv](SOP-004-A04-risks.csv) | `01_requirements/risks.csv` |
-| SOP-004-A05 | Iteration scorecard | [SOP-004-A05-scorecard.csv](SOP-004-A05-scorecard.csv) | `00_planning/scorecard.csv` |
+| SOP-004-A05 | Scorecard | [SOP-004-A05-scorecard.csv](SOP-004-A05-scorecard.csv) | `00_planning/scorecard.csv` |
 | SOP-004-A06 | Gate checklists | [SOP-004-A06-gate-checklists.md](SOP-004-A06-gate-checklists.md) | Used by agents and reviewers (`qms/forms/`) |
 | SOP-004-A07 | As-found inventory (adopted designs) | [SOP-004-A07-as-found-inventory.csv](SOP-004-A07-as-found-inventory.csv) | `02_design/as_found/inventory.csv` |
 | SOP-004-A08 | Operating and service guide | [SOP-004-A08-operating-and-service-guide.md](SOP-004-A08-operating-and-service-guide.md) | `04_user_documents/<PN>_operating_and_service_guide_rev_<X>.md` |

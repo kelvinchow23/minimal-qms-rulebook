@@ -76,7 +76,7 @@ exported before the review; the operating and service guide in outline. Software
 ## G3 Verified
 
 **Records:** `build.yaml`, the travellers and `test_results.csv` for each build (`trace.csv`
-and `inspection.csv` only where kept, SOP-006); the build document set to Released in the release pull request (its tag follows the approval); the completed operating and service guide.
+and the incoming inspection records only where kept, SOP-006); the build document set to Released in the release pull request (its tag follows the approval); the completed operating and service guide.
 
 **Questions**
 - [ ] Has every requirement verified by test been tested on every unit, or on the agreed
@@ -122,7 +122,8 @@ and `inspection.csv` only where kept, SOP-006); the build document set to Releas
 
 ## G4 Released
 
-**Records:** `release.yaml` for every unit, NC records closed or dispositioned, the operating
+**Records:** `release.yaml` for every unit (at agent-driven: the worklog line, and `release.yaml`
+only for a unit that goes to someone else), NC records closed or dispositioned, the operating
 and service guide issued, `future_improvements.csv`, `scorecard.csv`.
 
 **Questions**

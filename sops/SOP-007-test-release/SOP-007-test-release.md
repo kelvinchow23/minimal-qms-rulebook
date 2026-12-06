@@ -72,7 +72,7 @@ Determine the cause of each failure:
 Units are released at G4. A unit may be released when all tests for its configuration have passed, or failures are
 covered by an NC dispositioned `use-as-is`; its trace record is complete where one is kept
 (SOP-006); it matches the released revision of its design, or its differences are recorded
-in `release.yaml` and dispositioned; and no deviation prevents release. The agent prepares `release.yaml` with this evidence. The
+in `release.yaml` and dispositioned; and no deviation prevents release. The agent prepares `release.yaml` with this evidence; at the agent-driven level it is kept only for a unit that goes to someone else (SOP-004 section 3a). The
 release approver approves it (SOP-001 section 7) and merges it. The checks (SOP-001 section 6) confirm the evidence
 before merge.
 

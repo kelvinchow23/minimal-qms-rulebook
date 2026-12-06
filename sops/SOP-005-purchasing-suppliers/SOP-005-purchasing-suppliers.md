@@ -64,7 +64,8 @@ Record each item ordered as one line in `purchases.csv`:
   gives them or someone needs them; leave them empty otherwise. They are required only for
   a class A part (SOP-002 section 6) and wherever traceability to purchases is required
   (SOP-006 section 6);
-- inspection result for critical parts (SOP-006 section 3); `na` for other lines.
+- `inspection`: for a critical part, the name of its incoming inspection record (SOP-006
+  section 3), where the result is; `na` for other lines. The result is not repeated here.
 
 Order for a build document approved for build at G2, or released (SOP-002 section 5).
 Parts for design work before G2 are the exception; mark them `proto` in `notes`; they must

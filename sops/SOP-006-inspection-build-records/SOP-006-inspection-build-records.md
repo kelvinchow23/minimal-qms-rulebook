@@ -28,7 +28,9 @@ later. They are listed with their checks in `inspection_checks.csv` (SOP-006-A05
 appendix A03) and recorded on the incoming inspection record (appendix A05), one per delivery,
 so all parts received together are checked and signed in one go. Other parts, bought from an
 approved supplier (SOP-005), are not inspected: the build and the tests find their problems.
-If an assembly has no critical parts, it has no A05.
+If an assembly has no critical parts, it has no A05. The filled record, kept as
+`builds/B00n/incoming_<date>.csv` (or a scan of the signed sheet), is the only place an
+inspection result is recorded: `purchases.csv` names the record, it does not repeat the result.
 
 A purchased assembly receives its serial number at receipt (SOP-002 section 7). When a part
 fails, mark it, keep it apart from accepted stock, and raise an NC (SOP-008).
@@ -142,7 +144,7 @@ is approved; the qualification belongs to no product:
 *Basis: ISO §7.1.3, §8.5.1. Qualifying by machine model is a minimalQMS choice.*
 
 ## 9. Records
-`build.yaml`, `inspection.csv`, `trace.csv` and `print_log.csv` in `builds/B00n/`, the assembly
+`build.yaml`, the filled incoming inspection records (`incoming_<date>.csv`), `trace.csv` and `print_log.csv` in `builds/B00n/`, the assembly
 instructions and the inspection checks are controlled under SOP-001. The checks (SOP-001
 section 6) confirm that every
 purchase line of a critical part (section 3) used in a build has passed inspection, and, where
@@ -155,7 +157,7 @@ and change only through a revision of this SOP.
 | ID | Title | File | Used in product repos as |
 |---|---|---|---|
 | SOP-006-A01 | Build record header | [SOP-006-A01-build.yaml](SOP-006-A01-build.yaml) | `builds/B00n/build.yaml` |
-| SOP-006-A02 | Incoming inspection record | [SOP-006-A02-inspection.csv](SOP-006-A02-inspection.csv) | `builds/B00n/inspection.csv` |
+| SOP-006-A02 | Incoming inspection record | [SOP-006-A02-inspection.csv](SOP-006-A02-inspection.csv) | Issued as appendix A05 of the build document; filled as `builds/B00n/incoming_<date>.csv`, one per delivery |
 | SOP-006-A03 | Trace record | [SOP-006-A03-trace.csv](SOP-006-A03-trace.csv) | `builds/B00n/trace.csv` |
 | SOP-006-A04 | Assembly instruction | [SOP-006-A04-assembly-instruction.md](SOP-006-A04-assembly-instruction.md) | `03_build_package/<PN>_assembly_instructions_rev_<X>.pdf` (generated from `02_design/build_document/`) |
 | SOP-006-A05 | Incoming inspection checks | [SOP-006-A05-inspection-checks.csv](SOP-006-A05-inspection-checks.csv) | `02_design/build_document/inspection_checks.csv` (issued in appendix A03) |

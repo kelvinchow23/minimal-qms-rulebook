@@ -11,7 +11,7 @@ roles.yaml                      SOP-001  who holds which role
 worklog.md                      SOP-003  check-ins and notable working decisions
 00_planning/
   plan.yaml                     SOP-004  gates: target and actual dates
-  scorecard.csv                 SOP-004  agent and human time per activity, per iteration
+  scorecard.csv                 SOP-004  agent and human time per activity, per piece of work (first release, ECR-nnn)
   ecrs.csv                      SOP-001  ECR-nnn: every change request after the first release
   gates.yaml                    SOP-004  what each gate requires
 01_requirements/
@@ -60,7 +60,8 @@ builds/B00n/
   <supplier>-<date>.csv         SOP-005  upload file per supplier (as submitted: purchasing/requisitions/)
   B00n_print_<printer>[_n].3mf  SOP-006  sliced plates (project + G-code) as printed
   print_log.csv                 SOP-006  per part per plate: file, machine (EQ-nnn), filament, state
-  A05 records                   SOP-006  filled incoming inspection records (critical parts only)
+  incoming_<date>.csv           SOP-006  filled incoming inspection record (appendix A05), one per
+                                         delivery, critical parts only; the only home of the result
   trace.csv                     SOP-006  optional: which purchases went into which unit
   test_results.csv              SOP-007
   release.yaml                  SOP-007  release decision per unit
@@ -212,7 +213,7 @@ an activity of the product and has no scorecard row.
 | `model`, `model_source` | `model`: blank (no 3D model yet), `supplier` (the supplier's or manufacturer's own model), `drawing` (built from the manufacturer's drawing, datasheet or board file), `community` (someone else's model) or `ghost` (not modelled on purpose; an empty design so the CAD BOM is complete). `model_source`: the web page the model or drawing came from. One model per PN, shared by every product; where it lives in the organization's CAD is `models.csv` (`pn, fusion_design, fusion_link, notes`) in the private OTS library | OTS `parts/CCC.csv` only |
 | `description` | one line, what the part is first, then key specs; fasteners `Type, size, [style, ]material` (e.g. `Screw, M3 x 6 mm, button head hex drive, 18-8 stainless`) | OTS `parts/CCC.csv`, BOM |
 | `qty` (purchases) | pieces, not packs: 2 packs of 100 is `200` | purchases.csv |
-| `result` | `pass` / `fail` / `na` | inspection.csv, test_results.csv |
+| `result` | `pass` / `fail` / `na` | incoming inspection record, test_results.csv |
 | `disposition` | `use-as-is` / `rework` / `scrap` / `return` | NC records |
 | `status` (supplier) | `approved` / `conditional` / `removed` | lab repository suppliers.csv |
 | dates | ISO format `YYYY-MM-DD`, the actual date, never backdated | everywhere |

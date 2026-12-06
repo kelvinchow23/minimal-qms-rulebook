@@ -51,9 +51,10 @@ contains:
 Keep the review short enough to be read. Every decision is pre-filled with the agent's
 recommendation and a one-line reason, so the approver corrects instead of composing. The
 package shows at most five findings that matter; the rest are in the findings list. Findings
-about minimalQMS itself are not in a product review (section 6a). At the agent-driven and
-balanced levels the package and the minutes are one file, `DR-nnn/review.md` (SOP-004
-section 3a).
+about minimalQMS itself are not in a product review (section 6a). At the balanced
+level the package and the minutes are one file, `DR-nnn/review.md`. At the agent-driven level
+there is no review record: the design history is in `worklog.md`, and each approval is quoted
+in `plan.yaml` (SOP-004 section 3a).
 
 **Review copy.** The approver may read and comment on a copy of the package in a tool that
 allows comments (a shared document). The record stays in the repository: the package as
