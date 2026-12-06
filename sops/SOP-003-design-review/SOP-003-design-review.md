@@ -10,7 +10,7 @@ standard: ISO 9001:2026 # clause refs not yet checked against the purchased text
 # SOP-003 Design review
 
 Each section ends with its basis: *ISO §x.y* (required by the standard) or *minimalQMS
-choice* (may be changed by teams using minimalQMS). Background: `docs/REVIEW-MODEL.md`.
+choice* (may be changed by teams using minimalQMS).
 
 ## 1. Purpose
 To verify that a design meets its requirements and controls its risks, to record the

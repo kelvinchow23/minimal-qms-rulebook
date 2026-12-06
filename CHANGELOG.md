@@ -48,3 +48,9 @@ LSN-A-0001 revision A, released 2026-12-04).
   training).
 - Automatic checks (CI). The agent runs the checks and shows the result.
 - The change-request procedure has been written but not yet run on a real change.
+- Rules for changing the playbook's work instructions. The playbook is tagged with each
+  release; how a skill is changed between releases is not yet in SOP-001.
+- Guided mode: question sets per gate that lead a developer with no quality background
+  through the process. Likely agent skills in the playbook.
+- Document rendering: PDF or Word output of controlled documents with approval blocks, for
+  a reader who does not use git or for an auditor.

@@ -87,7 +87,7 @@ reviews. The agent puts together a review package (what changed, where to look,
 before-and-after images, the risks involved, and findings from a second agent that didn't
 do the design work), walks you through it, and then asks a yes-or-no question about exactly
 what's being approved. Agents never approve anything themselves. There's more in
-[docs/REVIEW-MODEL.md](docs/REVIEW-MODEL.md).
+[SOP-003 Design review](sops/SOP-003-design-review/SOP-003-design-review.md).
 
 ### The CAD tools own the design
 
@@ -149,4 +149,5 @@ Planned: a six-vial mixer (repo not created yet).
 
 ## Status
 
-Working toward the first release, QMS-rev A. The plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
+Working toward the first release, QMS-rev A. What it contains, and what is not in it yet, is in
+[CHANGELOG.md](CHANGELOG.md).
