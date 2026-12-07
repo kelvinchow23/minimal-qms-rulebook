@@ -2,7 +2,7 @@
 id: SOP-002
 title: Part numbering, revisions and part classes
 rev: A
-status: draft          # draft until released with QMS-rev A
+status: released       # 2026-12-07, with QMS-rev A (1.0.0)
 owner: Quality lead     # a role, see roles.yaml
 standard: ISO 9001:2026 # clause refs not yet checked against the purchased text
 ---

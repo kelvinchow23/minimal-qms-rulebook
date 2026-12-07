@@ -149,5 +149,8 @@ Planned: a six-vial mixer (repo not created yet).
 
 ## Status
 
-Working toward the first release, QMS-rev A. What it contains, and what is not in it yet, is in
-[CHANGELOG.md](CHANGELOG.md).
+**QMS-rev A (version 1.0.0) is released, 2026-12-07.** It is the first release: the eight procedures
+(SOP-001 to SOP-008), their forms, the product template and its tools, proven on one pilot
+product. What it contains, and what is not in it (among them the management layer, SOP-009, and
+automatic checks), is in [CHANGELOG.md](CHANGELOG.md). A new project runs under the release;
+`main` holds work toward the next revision.
