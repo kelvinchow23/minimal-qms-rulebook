@@ -45,6 +45,7 @@ worklog.md                      SOP-003  check-ins and notable working decisions
 qms/
   forms/                        all     copies of every SOP appendix (replaced by copier update)
   qms-findings.csv              -       findings about minimalQMS itself, raised in this product
+  build-more-units.md           SOP-006  for the agent: walking someone through a repeat build (replaced by copier update)
 purchasing/
   purchases.csv                 SOP-005
   requisitions/<order_ref>.csv  SOP-005  purchasing upload files as submitted
