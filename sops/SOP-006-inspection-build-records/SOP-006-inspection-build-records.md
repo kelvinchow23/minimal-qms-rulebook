@@ -28,7 +28,9 @@ later. They are listed with their checks in `inspection_checks.csv` (SOP-006-A05
 appendix A03) and recorded on the incoming inspection record (appendix A05), one per delivery,
 so all parts received together are checked and signed in one go. Other parts, bought from an
 approved supplier (SOP-005), are not inspected: the build and the tests find their problems.
-If an assembly has no critical parts, it has no A05.
+If an assembly has no critical parts, it has no A05. The filled record, kept as
+`builds/B00n/incoming_<date>.csv` (or a scan of the signed sheet), is the only place an
+inspection result is recorded: `purchases.csv` names the record, it does not repeat the result.
 
 A purchased assembly receives its serial number at receipt (SOP-002 section 7). When a part
 fails, mark it, keep it apart from accepted stock, and raise an NC (SOP-008).
@@ -53,7 +55,7 @@ was built from (the git commit and CAD version), the assembler and the date, and
 of the test), each with pass or fail, initials, date, comments and an NC number, ending with a
 build-complete signature. Incoming inspection is not on the traveller: it is per delivery, not
 per unit. If anything fails, the builder marks it, writes what they saw, stops work on that
-unit or part and tells the quality lead, who raises an NC (SOP-008). The completed traveller (or a photo of it) is kept in `builds/B00n/`. Release
+unit or part, and an NC is raised the same day by whoever found it or by the agent (SOP-008). The completed traveller (or a photo of it) is kept in `builds/B00n/`. Release
 remains a separate decision (SOP-007).
 
 The appendices share the build document's revision and date. Any change to any appendix is a
@@ -88,6 +90,12 @@ The files the build's tools write (order sheet, print log, sliced files) are kep
 
 Build only from a build document approved for build or released (SOP-002 section 5). Any
 other use requires a deviation.
+
+**More units of a released revision** are a new build (`B002`, `B003`, ...), opened the same
+way. It needs no gate and no change request, because nothing in the design changes: parts are
+ordered against the released BOM (SOP-005), printed from the released plates (SOP-004 section
+9), built on a traveller per unit, tested and released unit by unit (SOP-007 section 6). A
+fault found in the build document is logged as a redline and folded in by a change request.
 *Basis: ISO §8.5.1, §8.5.2*
 
 ## 6. Trace record (optional)
@@ -142,7 +150,7 @@ is approved; the qualification belongs to no product:
 *Basis: ISO §7.1.3, §8.5.1. Qualifying by machine model is a minimalQMS choice.*
 
 ## 9. Records
-`build.yaml`, `inspection.csv`, `trace.csv` and `print_log.csv` in `builds/B00n/`, the assembly
+`build.yaml`, the filled incoming inspection records (`incoming_<date>.csv`), `trace.csv` and `print_log.csv` in `builds/B00n/`, the assembly
 instructions and the inspection checks are controlled under SOP-001. The checks (SOP-001
 section 6) confirm that every
 purchase line of a critical part (section 3) used in a build has passed inspection, and, where
@@ -155,7 +163,7 @@ and change only through a revision of this SOP.
 | ID | Title | File | Used in product repos as |
 |---|---|---|---|
 | SOP-006-A01 | Build record header | [SOP-006-A01-build.yaml](SOP-006-A01-build.yaml) | `builds/B00n/build.yaml` |
-| SOP-006-A02 | Incoming inspection record | [SOP-006-A02-inspection.csv](SOP-006-A02-inspection.csv) | `builds/B00n/inspection.csv` |
+| SOP-006-A02 | Incoming inspection record | [SOP-006-A02-inspection.csv](SOP-006-A02-inspection.csv) | Issued as appendix A05 of the build document; filled as `builds/B00n/incoming_<date>.csv`, one per delivery |
 | SOP-006-A03 | Trace record | [SOP-006-A03-trace.csv](SOP-006-A03-trace.csv) | `builds/B00n/trace.csv` |
 | SOP-006-A04 | Assembly instruction | [SOP-006-A04-assembly-instruction.md](SOP-006-A04-assembly-instruction.md) | `03_build_package/<PN>_assembly_instructions_rev_<X>.pdf` (generated from `02_design/build_document/`) |
 | SOP-006-A05 | Incoming inspection checks | [SOP-006-A05-inspection-checks.csv](SOP-006-A05-inspection-checks.csv) | `02_design/build_document/inspection_checks.csv` (issued in appendix A03) |

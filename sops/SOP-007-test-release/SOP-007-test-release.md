@@ -72,7 +72,7 @@ Determine the cause of each failure:
 Units are released at G4. A unit may be released when all tests for its configuration have passed, or failures are
 covered by an NC dispositioned `use-as-is`; its trace record is complete where one is kept
 (SOP-006); it matches the released revision of its design, or its differences are recorded
-in `release.yaml` and dispositioned; and no deviation prevents release. The agent prepares `release.yaml` with this evidence. The
+in `release.yaml` and dispositioned; and no deviation prevents release. The agent prepares `release.yaml` with this evidence; at the agent-driven level it is kept only for a unit that goes to someone else (SOP-004 section 3a). The
 release approver approves it (SOP-001 section 7) and merges it. The checks (SOP-001 section 6) confirm the evidence
 before merge.
 
@@ -81,13 +81,13 @@ these is open. Each is closed, or decided by a named person at the release revie
 
 | Record | May not be | Is closed by |
 |---|---|---|
-| Requirement of an item being released | without a result, or `fail` | `pass` with its evidence; or a named person accepts the failure (nonconformance `use-as-is`), and the user is told |
+| Requirement of an item being released | without a result, or `fail` | `pass` with its evidence; or a named person accepts the failure (nonconformance `use-as-is`): the result then reads `accepted: NC-nnn`, it is not counted as verified, and the user is told |
 | Risk | `open` | `closed`, `accepted` or `transferred` (SOP-004 section 5) |
 | Build check on a unit being released | open | done, or the difference recorded and dispositioned |
-| Nonconformance | without a disposition | a disposition; a corrective action for a later build is `later:` |
+| Nonconformance | without a disposition | a disposition (`dispositioned`); where a corrective action waits for a later build, `later: <what closes it>` |
 | Review | waiting for a decision | the person's decision, quoted |
 | Review finding | `open`, or needing a decision | accepted and done, rejected with a reason, or `later: <what closes it>` |
-| Change request being released | `open` or `in work` | approved and merged, rejected, or superseded |
+| Change request | `open`: raised, and not yet taken up or decided | taken into work, rejected or superseded. The request this release closes stays `in work` until the approval; what it reopened is verified again first (SOP-001 section 6) |
 | Redline | `open` | `incorporated` in the released documents |
 | Deviation | not approved | approval by a named person |
 | Document a person follows | with no statement of how far a person checked it | the person's own words, or the mark "Not reviewed by a person" |
@@ -99,7 +99,8 @@ of scope, not open. Purchasing records do not block a release.
 
 The agent runs `python tools/lifecycle.py --release-check` before asking for the G3 and G4
 approvals and shows the person the result. It lists every item that blocks the release and
-fails while there is one. The tracker states the same count while the project is in progress.
+fails while there is one. The tracker states the same count while the project is in progress. The tool does not read
+the last row of the table: the agent checks the project page's Build table by hand.
 *Basis: ISO §8.6, §8.3.5. The list is a minimalQMS choice.*
 
 ## 7. Records

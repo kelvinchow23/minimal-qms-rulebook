@@ -16,8 +16,8 @@ matters. A lot of it is overhead.
 The idea here is to hand that overhead to agents. They work on the CAD, the PCB and part
 selection with you, and they take care of the admin around it: change requests, review
 packages, minutes, purchase lists and build records. The cross-checking that used to take
-an afternoon of flipping between spreadsheets runs automatically whenever something
-changes. You stay in charge of the design, and you sign off on every decision.
+an afternoon of flipping between spreadsheets is done by the agent whenever something
+changes, and you see the result before you approve. You stay in charge of the design, and you sign off on every decision.
 
 There are eight procedures, each about a page long, and they follow ISO 9001
 ([how they map to the standard](docs/ISO9001-MAP.md)).
@@ -64,7 +64,7 @@ before moving on. How often you are asked depends on the involvement level you c
 project: at **agent-driven** the agent drafts scope, requirements and design with you and you
 approve once before anything is ordered, then once more when the first unit works; at
 **balanced** you approve three times; at **human-driven** you approve at every gate. The gates
-and their records are the same at every level.
+are the same at every level; the lighter levels keep lighter records.
 
 If a build fails verification, you don't start over: you change the
 design, have that change reviewed, and build and test again until it passes. Once the
@@ -87,17 +87,18 @@ reviews. The agent puts together a review package (what changed, where to look,
 before-and-after images, the risks involved, and findings from a second agent that didn't
 do the design work), walks you through it, and then asks a yes-or-no question about exactly
 what's being approved. Agents never approve anything themselves. There's more in
-[docs/REVIEW-MODEL.md](docs/REVIEW-MODEL.md).
+[SOP-003 Design review](sops/SOP-003-design-review/SOP-003-design-review.md).
 
 ### The CAD tools own the design
 
-The design lives in your CAD tools. At release, the BOMs are exported into the project
-repo along with the CAD version they came from, and checked against the part data.
+The design lives in your CAD tools. Before the design is approved for build, the BOM is read
+out of the CAD into the project repo with the CAD version it came from, and checked against
+the part data.
 
 ### Only as much process as the risk calls for
 
-Critical parts are traced unit by unit, bulk hardware by the order it came from, and
-consumables not at all. Procedures are written just before they're first needed, not
+Critical parts are inspected when they arrive. Which purchase went into which unit is
+recorded only where a product needs it. Procedures are written just before they're first needed, not
 ahead of time.
 
 ## Why git?
@@ -124,8 +125,10 @@ copier copy gh:kelvinchow23/minimal-qms-rulebook my-product
 ```
 
 It asks for a project name, a 3-letter project code and your name, then creates the
-folders, forms and agent instructions. The new repo records which version of minimalQMS it
-was built under, and `copier update` picks up newer versions later as a reviewable change.
+folders, forms and agent instructions. The new repo starts from the latest release of
+minimalQMS, not from work in progress, and records which release it runs under. `copier update`
+moves it to a later release as a reviewable change, between pieces of work and never in the
+middle of one.
 
 ## Showcases
 
@@ -146,4 +149,5 @@ Planned: a six-vial mixer (repo not created yet).
 
 ## Status
 
-Working toward the first release, QMS-rev A. The plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
+Working toward the first release, QMS-rev A. What it contains, and what is not in it yet, is in
+[CHANGELOG.md](CHANGELOG.md).

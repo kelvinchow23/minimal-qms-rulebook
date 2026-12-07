@@ -23,7 +23,8 @@ parts, harnesses), assemblies, firmware and consumables. Also serial numbers of 
 
 ## 3. Part numbers
 Every item on a BOM has a part number (PN). The rules, whatever the format:
-- A PN identifies one item: it never changes meaning and is never reused.
+- A PN identifies one item: it never changes meaning, is never reused and is never deleted.
+  An item that is no longer to be used is marked obsolete, with the reason, and stays listed.
 - An assembly's PN shows that it is an assembly, and a custom item's PN shows that it is
   custom rather than bought, so a BOM line says by itself whether it needs its own build
   document (SOP-006) or a supplier.
@@ -107,8 +108,12 @@ Custom parts and assemblies take their state from git, through their build docum
 | Obsolete | Superseded by a later revision or no longer in any current BOM; earlier revisions stay in their tags and releases. |
 
 OTS parts have no lifecycle: a part in the OTS library is available for use. A part that is
-no longer to be used stays in the library; its notes start with `Obsolete` and give the
-reason. State changes follow SOP-001.
+no longer to be used stays in the library; its notes start with `Obsolete:` and give the
+reason: it is a bad part, it is no longer sold, its supplier is no longer approved, or
+another part replaces it. The library's check fails when a part number is removed. Because
+nothing is ever removed, the library has no releases: every project uses it as it is on its
+`main`, whichever minimalQMS release the project runs under (SOP-004 section 4). State
+changes follow SOP-001.
 *Basis: ISO §8.5.2, §7.5.3, §8.3.4 (verification before release). Using git as the record of
 state, and releasing after the first units are verified, are minimalQMS choices.*
 
@@ -172,14 +177,16 @@ The variant, software and tag rules are a minimalQMS choice.*
 ## 9. Records
 - Product repo: one BOM per assembly, issued as appendix A01 of its build document
   (`03_build_package/<PN>-A01_bom_rev_<X>.csv`, source `02_design/build_document/bom.csv`),
-  read from the CAD tools. Columns: ref (the callout used in the assembly instruction), PN,
-  rev (custom parts), description, category (`Custom (part)`, `Custom (assembly)` or `OTS`),
-  class, what must match (section 4), qty, unit in capitals (`EA`), and for OTS parts the manufacturer, manufacturer PN, supplier,
-  supplier PN, link, price, and the unit and line cost in CAD, so the purchaser can order from it
-  alone. Column names: `ref`, `internal_pn`, `rev`, `description`, `category`, `purchasing` (section 6),
-  `qty`, `unit`, `manufacturer`, `manufacturer_pn`, `supplier`, `supplier_pn`, `link`,
-  `unit_price`, `pack_qty`, `currency`, `unit_cost_cad`, `line_cost_cad`, `price_date`, `notes`. No
-  blank cells: `-` where a field does not apply. Ordering data is copied into each
+  read from the CAD tools. The source holds, per line (SOP-002-A02): `ref` (the callout used
+  in the assembly instruction), `internal_pn`, `rev` (custom parts), `description`, `category`
+  (`Custom (part)`, `Custom (assembly)` or `OTS`), `class`, `match` and `match_check` (what
+  must match, section 4), `qty`, `unit` in capitals (`EA`), `manufacturer`, `manufacturer_pn`,
+  `supplier`, `supplier_pn`, `link`, `unit_price`, `pack_qty`, `currency`, `price_date`,
+  `cad_source`, `notes`. A cell that does not apply is left empty or holds `-`. The issued A01
+  is the purchaser's view of the same lines: what must match is written in words
+  (`purchasing`), and the unit and line cost in CAD are added (`unit_cost_cad`,
+  `line_cost_cad`), so a person can order from it alone. Tools read the source; people read
+  A01. Ordering data is copied into each
   product; the OTS library is the source when a team keeps one.
 - OTS library: `parts/CCC.csv` (one file per prefix, with each PN's approved `alternates`),
   `categories.csv` and `projects.csv`.

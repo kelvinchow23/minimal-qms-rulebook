@@ -90,7 +90,7 @@ branches.
   Make it one click from a plain-language summary, and define in SOP-001 that this
   approval *is* the document approval.
 - **Rubber-stamping risk:** polished agent output is easy to approve without reading.
-  The raw transcript is kept next to the minutes, and each item gets a human decision,
+  Each approval quotes the human's own words, and each item gets a human decision,
   not one blanket approval.
 
 ## What this doesn't fix
