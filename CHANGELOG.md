@@ -4,9 +4,9 @@ What each release of minimalQMS contains. A release is a tag on this repository
 (`QMS-rev-A`, with the version number `1.0.0` that the template tool reads) and the same tag on
 the playbook (SOP-001 section 5). Projects run under a release, never under `main`.
 
-## Unreleased: QMS-rev-A (1.0.0)
+## QMS-rev-A (1.0.0), released 2026-12-07
 
-Not released yet. The first release: enough to take a hardware product from an idea to
+The first release: enough to take a hardware product from an idea to
 released units with an AI agent doing the work and keeping the records, and a person approving.
 It was built while running one pilot product through it end to end (the lab sensor node,
 LSN-A-0001 revision A, released 2026-12-04).
@@ -51,7 +51,8 @@ LSN-A-0001 revision A, released 2026-12-04).
 - SOP-009, the management layer (policy, objectives, internal audit, management review,
   training).
 - Automatic checks (CI). The agent runs the checks and shows the result.
-- The change-request procedure has been written but not yet run on a real change.
+- The change-request procedure has been run once, on a change to documents only (the pilot's
+  revision B, 2026-12-07). It has not yet been run on a change that needs a unit built or tested.
 - Rules for changing the playbook's work instructions. The playbook is tagged with each
   release; how a skill is changed between releases is not yet in SOP-001.
 - Guided mode: question sets per gate that lead a developer with no quality background
