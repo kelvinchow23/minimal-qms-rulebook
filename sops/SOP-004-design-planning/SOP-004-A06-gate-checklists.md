@@ -97,6 +97,8 @@ and the incoming inspection records only where kept, SOP-006); the build documen
       that had to be asked or taken from the original recorded as a finding?
 - [ ] Is every fix found while building in the build document, re-exported, and do the units
       to be released match it (or are the differences recorded)?
+- [ ] Are the sliced plates the verified units were printed from in A02, named in its README with
+      the printer model, material and profile, so that more units can be printed the same way?
 - [ ] Release conditions: does `python tools/lifecycle.py --release-check` report that nothing
       blocks the release (SOP-007 section 6)? Has the person seen the result?
 - [ ] Release: is the build document set to Released in the pull request this review approves? The

@@ -36,7 +36,7 @@ names may differ from the GitHub names (e.g. this repo may be cloned as `mini-qm
 | `minimal-qms-rulebook` (this repo) | `docs/INTERFACES.md`: the authority on shared names, IDs, columns and the product repo layout. `CHANGELOG.md`: what each release contains and what is not in it yet. `sops/`: the procedures. |
 | `minimal-qms-parts-library` | OTS parts (`parts/CCC.csv`), project codes (`projects.csv`), part number allocation and purchasing tools (`tools/`). |
 | `minimal-qms-parts-library-private` | Private OTS parts (organization-only, or non-public prices), numbers from 5001. Read by the public library's tools when cloned beside it. Not every user has it. Never copy its contents into a public repo. |
-| `minimal-qms-playbook` | Public work instructions and agent skills, `skills/<name>/SKILL.md` (Fusion, Onshape, KiCad, assembly instructions, purchasing). Read the relevant skill before doing that kind of work. |
+| `minimal-qms-playbook` | Public work instructions and agent skills, `skills/<name>/SKILL.md` (Fusion, Onshape, KiCad, assembly instructions, purchasing). Read the relevant skill before doing that kind of work. Each skill stands alone and may be used without minimalQMS: the rulebook may point to a skill, and what ties a skill to the rulebook is only its last section, "Using this with minimalQMS". |
 | `minimal-qms-playbook-private` | Private organization add-ons, `skills/<name>/<name>-private-addon.md`. Not every user has it. Never copy its contents into a public repo. |
 
 - Read the relevant file in the other repo before changing anything that crosses repos.

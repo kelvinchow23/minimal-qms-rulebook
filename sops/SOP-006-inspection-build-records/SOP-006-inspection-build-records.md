@@ -90,6 +90,12 @@ The files the build's tools write (order sheet, print log, sliced files) are kep
 
 Build only from a build document approved for build or released (SOP-002 section 5). Any
 other use requires a deviation.
+
+**More units of a released revision** are a new build (`B002`, `B003`, ...), opened the same
+way. It needs no gate and no change request, because nothing in the design changes: parts are
+ordered against the released BOM (SOP-005), printed from the released plates (SOP-004 section
+9), built on a traveller per unit, tested and released unit by unit (SOP-007 section 6). A
+fault found in the build document is logged as a redline and folded in by a change request.
 *Basis: ISO §8.5.1, §8.5.2*
 
 ## 6. Trace record (optional)
