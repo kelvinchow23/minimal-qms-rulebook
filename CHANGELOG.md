@@ -34,6 +34,9 @@ LSN-A-0001 revision A, released 2026-12-04).
 - An agent never approves, and merges, tags or publishes only on a person's words that name
   the item, quoted in the record first.
 - A project runs under one release of minimalQMS from the start of a piece of work to its end.
+- Off-the-shelf parts are not tied to a gate: one may be added to the OTS library, with its
+  part number and its model, at any time. Custom part and assembly numbers wait for the design
+  stage.
 
 **Product template** (`copier copy gh:kelvinchow23/minimal-qms-rulebook <folder>`)
 
