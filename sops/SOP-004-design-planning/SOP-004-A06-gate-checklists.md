@@ -130,8 +130,10 @@ and service guide issued, `future_improvements.csv`, `scorecard.csv`.
 
 **Questions**
 - [ ] Is every unit released or dispositioned, and labelled?
-- [ ] Are open NCs and review actions closed or carried forward? Does each carried item say
-      `later:` and what closes it, so it does not read as an open problem?
+- [ ] Are open NCs, review actions and change requests closed or carried forward? Does each
+      carried item say `later:` and what closes it, so it does not read as an open problem?
+- [ ] Are the open issues and pull requests in the change tracker closed, or does each one's
+      record say why it stays open (SOP-007 section 6)?
 - [ ] Does `plan.yaml` say what comes next (`next`), and does the project page state
       "Released: <PN> revision <X>, <date>", what the release covers and what is next?
 - [ ] Would the approver, reading only the project page and the tracker, see that the product
