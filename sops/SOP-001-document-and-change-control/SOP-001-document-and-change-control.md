@@ -78,7 +78,8 @@ updated to, `main` (SOP-004 section 4). What each release contains is in `CHANGE
    #25"). The agent quotes those words in the worklog before it merges. **An agent never
    merges on its own judgment**, and an approval of a review is not a word to merge: merging,
    tagging and publishing are each asked for separately. Close the ECR with a link to the
-   change.
+   change. Where the register line names an issue in the change tracker, close the issue at the
+   same time, with the same link.
 7. **Release.** A human tags product and QMS releases, or tells the agent to, in the same way.
 
 Update everything that cites a changed item in the same change.

@@ -87,20 +87,24 @@ these is open. Each is closed, or decided by a named person at the release revie
 | Nonconformance | without a disposition | a disposition (`dispositioned`); where a corrective action waits for a later build, `later: <what closes it>` |
 | Review | waiting for a decision | the person's decision, quoted |
 | Review finding | `open`, or needing a decision | accepted and done, rejected with a reason, or `later: <what closes it>` |
-| Change request | `open`: raised, and not yet taken up or decided | taken into work, rejected or superseded. The request this release closes stays `in work` until the approval; what it reopened is verified again first (SOP-001 section 6) |
+| Change request | `open`: raised, and not yet taken up or decided | taken into work, rejected or superseded; or carried forward as `later: <the change that takes it up>` and listed in `next` (SOP-004 section 10a). The request this release closes stays `in work` until the approval; what it reopened is verified again first (SOP-001 section 6) |
 | Redline | `open` | `incorporated` in the released documents |
 | Deviation | not approved | approval by a named person |
 | Document a person follows | with no statement of how far a person checked it | the person's own words, or the mark "Not reviewed by a person" |
 
 What may stay, marked `later: <what closes it>` and listed as carried forward: a corrective
-action that takes effect at the next build, a finding for the next revision, and future
-improvements. Requirements, risks and findings of an item that is not being released are out
+action that takes effect at the next build, a finding for the next revision, a change request
+for a later change, and future improvements. Requirements, risks and findings of an item that is not being released are out
 of scope, not open. Purchasing records do not block a release.
 
 The agent runs `python tools/lifecycle.py --release-check` before asking for the G3 and G4
 approvals and shows the person the result. It lists every item that blocks the release and
 fails while there is one. The tracker states the same count while the project is in progress. The tool does not read
 the last row of the table: the agent checks the project page's Build table by hand.
+The tool reads only the project's records. Before asking for the G3 and G4 approvals, the agent
+also lists the product repository's open issues and open pull requests in the change tracker
+(e.g. GitHub) and shows the list to the person. Each one is closed, or the record it belongs
+to says why it stays open (e.g. `later:`).
 *Basis: ISO §8.6, §8.3.5. The list is a minimalQMS choice.*
 
 ## 7. Records

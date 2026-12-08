@@ -4,6 +4,18 @@ What each release of minimalQMS contains. A release is a tag on this repository
 (`QMS-rev-A`, with the version number `1.0.0` that the template tool reads) and the same tag on
 the playbook (SOP-001 section 5). Projects run under a release, never under `main`.
 
+## Unreleased (toward QMS-rev-B)
+
+- **Open items outside the records are reviewed at release** (SOP-007 section 6, SOP-004-A06 G4):
+  before the G3 and G4 approvals the agent lists the product repository's open issues and pull
+  requests in the change tracker; each is closed, or its record says why it stays open. The
+  release check reads only the records, so an issue left open after its ECR was approved went
+  unseen (LSN issues 9 and 26).
+- **Closing an ECR closes its issue** (SOP-001 section 6, step 6), where the register line names one.
+- **A change request may be carried forward at a release** as `later: <the change that takes it
+  up>`, listed in `next`, like a finding for the next revision (SOP-007 section 6, SOP-001-A05).
+  The release check already treats a `later` status as carried forward.
+
 ## QMS-rev-A (1.0.0), released 2026-12-07
 
 The first release: enough to take a hardware product from an idea to
