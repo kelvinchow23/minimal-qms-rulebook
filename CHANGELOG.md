@@ -4,6 +4,15 @@ What each release of minimalQMS contains. A release is a tag on this repository
 (`QMS-rev-A`, with the version number `1.0.0` that the template tool reads) and the same tag on
 the playbook (SOP-001 section 5). Projects run under a release, never under `main`.
 
+## Unreleased (toward QMS-rev-B)
+
+- **Agent-driven: design approaches are chosen before design work** (SOP-004 section 3a). The agent
+  drafts the plan, requirements and risks, then proposes two or three design approaches with one
+  recommended; the person chooses one, recorded in `worklog.md`. At the agent-driven level G0, G1
+  and G2 pass in one approval, so nothing made the scope and requirements come before the design;
+  on the plate resort base the design was reworked before any scope or requirement was written.
+  The balanced and human-driven levels already pass G0 and G1 first.
+
 ## QMS-rev-A (1.0.0), released 2026-12-07
 
 The first release: enough to take a hardware product from an idea to
