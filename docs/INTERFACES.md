@@ -41,7 +41,7 @@ worklog.md                      SOP-003  check-ins and notable working decisions
                                          inspection record, one per delivery
   <PN>-A06_software_rev_<X>.zip  SOP-004  appendix: released software or firmware (from G3)
 04_user_documents/              SOP-004  what goes with a unit; not needed to build it
-  <PN>_operating_and_service_guide_rev_<X>.md  SOP-004  outline at G2, completed at G3, issued at G4
+  <PN>_operating_and_service_guide_rev_<X>.md  SOP-004  written at G3 from the first build, issued at G4
 qms/
   forms/                        all     copies of every SOP appendix (replaced by copier update)
   qms-findings.csv              -       findings about minimalQMS itself, raised in this product
@@ -188,8 +188,8 @@ How to apply these names in each tool is in the playbook (`minimal-qms-playbook`
 |---|---|---|
 | G0 | Scope approved | Approval of the plan |
 | G1 | Requirements reviewed | Formal review (SOP-003) |
-| G2 | Design freeze | Formal review; build document approved for build (SOP-002 section 5) |
-| G3 | Verified | Formal review of build and test results; build document released, tagged (SOP-002, SOP-006, SOP-007) |
+| G2 | Design freeze | Formal review; CAD, PCB files, make files and BOM approved for build (SOP-002 section 5) |
+| G3 | Verified | Formal review of build and test results; assembly instruction and test procedures written from the first build; build document released, tagged (SOP-002, SOP-006, SOP-007) |
 | G4 | Released | Formal review: units released with the operating and service guide; future improvements listed (SOP-007) |
 
 ## Scorecard activities (SOP-004 section 8)

@@ -64,8 +64,9 @@ and every appendix together (SOP-001). Every title block carries the document nu
 (`<PN>` for the instruction, `<PN>-A<nn>` for an appendix), revision, date, assembly name and
 number, status, approval and the design source (the top assembly's CAD milestone).
 
-All of it is a design output, approved for build at G2 and released at G3 (SOP-004). The
-builder follows the instruction; a step that cannot be followed as written is recorded on the
+All of it is a design output, released at G3 (SOP-004). The BOM and the make files are
+approved for build at G2; the instruction, A03 and A04 are written from the first build, and the
+first unit's traveller is filled in from what was done. After that the builder follows the instruction; a step that cannot be followed as written is recorded on the
 traveller, and the design is fixed: by pull request before release, by ECR after (SOP-001).
 *Basis: ISO §8.3.5 (design outputs specify production and inspection), §8.5.1 (documented
 information for production)*

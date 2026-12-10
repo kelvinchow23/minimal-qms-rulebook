@@ -52,9 +52,10 @@ section 6a) raised so far is decided or deferred.
 
 ## G2 Design freeze
 
-**Records:** design review minutes and the build document with its appendices
-(A01 BOM, A02 make files including PCB files, A03 inspection and test, A04 traveller), all
-exported before the review; the operating and service guide in outline. Software that only runs on the finished unit is not frozen at G2.
+**Records:** design review minutes, the A01 BOM and the A02 make files (CAD exports, PCB
+fabrication and assembly files, CAD backup), all exported before the review. The assembly
+instruction, A03, A04 and the operating and service guide are not needed yet: they are written
+from the first build, for G3. Software that only runs on the finished unit is not frozen at G2.
 
 **Questions**
 - [ ] Does every requirement have a design output that meets it, and a test or check that
@@ -63,9 +64,10 @@ exported before the review; the operating and service guide in outline. Software
 - [ ] Does every part have a supplier, is it in stock, and can the chosen assembler build
       with it?
 - [ ] Is anything new or unproven, and has it been prototyped or analyzed?
-- [ ] Could the product be bought, built and tested from the build package alone?
-- [ ] Does the operating and service guide say what the product is for and not for, and carry
-      every warning a risk control relies on? Can each part expected to need service be reached?
+- [ ] Could every part be bought and made from the BOM and the make files alone, and the first
+      unit put together from the CAD?
+- [ ] Is every warning a risk control relies on stated in `risks.csv`? Can each part expected to
+      need service be reached?
 - [ ] Has every independent review finding been accepted, or rejected with a reason?
 - [ ] For an adopted design: does every inventory line end as a BOM line, a make file or
       "not needed"? Is any part needed for the rebuild still not identified or no longer
@@ -75,10 +77,15 @@ exported before the review; the operating and service guide in outline. Software
 
 ## G3 Verified
 
-**Records:** `build.yaml`, the travellers and `test_results.csv` for each build (`trace.csv`
-and the incoming inspection records only where kept, SOP-006); the build document set to Released in the release pull request (its tag follows the approval); the completed operating and service guide.
+**Records:** the assembly instruction, A03 and A04, written from the first build; `build.yaml`,
+the travellers and `test_results.csv` for each build (`trace.csv` and the incoming inspection
+records only where kept, SOP-006); the build document set to Released in the release pull request (its tag follows the approval); the operating and service guide.
 
 **Questions**
+- [ ] Were the assembly instruction and the test procedures written from the first build, and
+      could the product now be bought, built and tested from the build package alone?
+- [ ] Does the operating and service guide say what the product is for and not for, and carry
+      every warning from `risks.csv`?
 - [ ] Has every requirement verified by test been tested on every unit, or on the agreed
       sample?
 - [ ] Was every failure traced to the design or to the unit, and resolved (SOP-004

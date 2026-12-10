@@ -25,7 +25,8 @@ Design validation is planned through requirements and gates (SOP-004).
 Each requirement verified by test (SOP-004) refers to a test procedure
 `02_design/test_procedures/TP-nnn.md`, issued in appendix A03 of the build document. A test procedure states the setup, the equipment,
 the steps, and for each measurement the limits and the requirement checked. Test
-procedures are controlled documents (SOP-001) and are approved at G2 (design freeze).
+procedures are controlled documents (SOP-001). Each is written during the first build, before
+the tests whose results count toward release, and is approved at G3.
 
 **Hardware bring-up comes first.** The test that releases hardware is a bring-up test: each
 sensor, actuator and interface is found, answers, and gives a plausible reading or response,

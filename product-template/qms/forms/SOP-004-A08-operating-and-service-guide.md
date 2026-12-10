@@ -1,6 +1,6 @@
 <!-- SOP-004-A08 Operating and service guide (appendix to SOP-004; revised with it)
      One per product, for the person who uses and looks after a unit (not the person who builds it).
-     Keep it short: one or two pages. Outline at G2, completed at G3, issued with the units at G4.
+     Keep it short: one or two pages. Written at G3 from the first build, issued with the units at G4.
      Write only what is known; mark the rest "not decided". Delete these comments, and write "none"
      under a heading that does not apply rather than leaving it empty. -->
 
@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Product | `<PN>` rev `<X>` |
-| Guide status | Draft (G2 outline) / Draft (completed at G3) / Issued YYYY-MM-DD |
+| Guide status | Draft (written at G3) / Issued YYYY-MM-DD |
 | Software it runs with | name and version, or "none" |
 | Written from | the records this guide draws on (requirements, risks, build, tests) |
 
