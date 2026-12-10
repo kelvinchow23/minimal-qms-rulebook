@@ -6,6 +6,14 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **A custom part redesigned with its assembly takes a new revision** (SOP-002 section 4). A custom part used in
+  one assembly only, redesigned for the same job in a new revision of that assembly, keeps its PN and takes the next
+  revision even when it no longer fits the earlier one; interchangeability is judged at the assembly, and a spare is
+  made from the release of the unit's own assembly revision. A shared part, or one stocked as a spare on its own,
+  still takes a new PN. Revision or new PN is decided before the design starts, and a revision is drawn in the
+  existing CAD design. Found on the lab sensor node rev C: the new housing base and lid were drawn as new designs
+  with new PNs (LSN-0007, LSN-0009), then made rev B of LSN-0001 and LSN-0002 under a deviation (kc: "It really
+  should just be a rev of the first sensor pod, rev B, for the housing lid and base.").
 - **A part no longer sold** (SOP-005 section 5b, gate checklists G2 and G3). When an OTS part on a
   BOM is discontinued with no listed alternate: mark it obsolete in the library, count the stock
   on hand and record it as a risk, and record the replacement as a future improvement. A design may
