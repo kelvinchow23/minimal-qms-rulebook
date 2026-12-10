@@ -6,6 +6,11 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **Circuit boards have their own BOM categories** (SOP-002 sections 3 and 9): `PCBA` for a custom board
+  ordered assembled, the usual case, and `PCB` for one ordered bare, beside `Custom (part)`, `Custom (assembly)`
+  and `OTS`. A board ordered assembled was `Custom (assembly)` and its bare board `Custom (part)`, the same as a
+  printed housing, so a BOM did not say which lines are boards. Tools that pick custom lines by a category starting
+  with `Custom` also take `PCBA` and `PCB` (parts library `lib.py`). Found on the lab sensor node's HAT (ECR-006).
 - **A part no longer sold** (SOP-005 section 5b, gate checklists G2 and G3). When an OTS part on a
   BOM is discontinued with no listed alternate: mark it obsolete in the library, count the stock
   on hand and record it as a risk, and record the replacement as a future improvement. A design may
