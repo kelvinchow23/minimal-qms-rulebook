@@ -57,7 +57,18 @@ gitplm (see NOTICE).*
 The revision is a separate field, not part of the PN: `PRX-0002` rev `B`. Revisions run
 A, B, C …, omitting I, O, Q, S, X and Z.
 - **Interchangeable change** (same form, fit and function): increment the revision.
-- **Non-interchangeable change:** assign a new PN.
+- **Non-interchangeable change:** assign a new PN, except as below.
+- **A custom part redesigned with its assembly:** a custom part used in one assembly only,
+  redesigned for the same job in a new revision of that assembly, takes a new revision even
+  when it no longer fits the earlier one (e.g. a printed housing base and lid redrawn together).
+  The part is replaced only as part of its assembly, so interchangeability is judged there. A
+  spare is made from the release of the unit's own assembly revision, never from the latest
+  files, and the BOM line says which earlier revision it does not replace. A part used in more
+  than one assembly, or bought or stocked as a spare on its own, still takes a new PN.
+- **Decide before the design starts.** When an existing part is to be redesigned, decide
+  revision or new PN first, with the approver, and allocate a new PN only when one is needed.
+  A revision is drawn in the existing CAD design, continuing its history (the playbook's CAD
+  skills), never in a new design numbered afterwards.
 - Firmware uses its version tag (e.g. `v1.2.0`) as the revision.
 - OTS parts have no internal revision; the manufacturer part number defines them. A
   replacement MPN that is not a drop-in substitute receives a new PN.
