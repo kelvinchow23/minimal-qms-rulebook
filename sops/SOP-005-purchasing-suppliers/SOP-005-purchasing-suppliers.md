@@ -100,6 +100,22 @@ came from: a purchase line, a supplier and rough date, the original unit of an a
 *Basis: ISO §8.4.2 (controls in proportion to the effect on the product). Accepting stock by a
 check is a minimalQMS choice.*
 
+## 5b. A part no longer sold
+When an OTS part on a product's BOM is found to be no longer sold, and no listed alternate can
+be bought:
+1. Add a drop-in part as a listed alternate if one exists (SOP-002 section 4). The steps below
+   then do not apply.
+2. Mark the part obsolete in the OTS library, with the reason (SOP-002 section 5).
+3. Count the stock on hand and record the count, with its date, in the product's risk list as a
+   risk that the product cannot be rebuilt.
+4. Record the replacement of the part as a future improvement for the next revision.
+
+A design may be approved and released with the part while the stock covers the planned builds.
+The release review states the count, and the risk is accepted at release (SOP-007 section 6).
+Building beyond the stock requires the replacement, through an ECR once the design is released
+(SOP-001).
+*Basis: ISO §8.4.1, §6.1.2 (risks). The steps are a minimalQMS choice.*
+
 ## 6. Prices
 - A price that is not public (a quote or a negotiated discount) must never be recorded in a
   public repo, issue or website.

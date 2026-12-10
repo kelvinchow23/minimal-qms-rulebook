@@ -6,6 +6,13 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **A part no longer sold** (SOP-005 section 5b, gate checklists G2 and G3). When an OTS part on a
+  BOM is discontinued with no listed alternate: mark it obsolete in the library, count the stock
+  on hand and record it as a risk, and record the replacement as a future improvement. A design may
+  be approved and released with the part while the stock covers the planned builds; the risk is
+  accepted at release with the count, and building beyond the stock needs the replacement. The
+  library already marked such parts obsolete; nothing said what the product does. Found on the
+  plate resort, whose drive motor was discontinued before its first order.
 - **Agent-driven: design approaches are chosen before design work** (SOP-004 section 3a). The agent
   drafts the plan, requirements and risks, then proposes two or three design approaches with one
   recommended; the person chooses one, recorded in `worklog.md`. At the agent-driven level G0, G1
