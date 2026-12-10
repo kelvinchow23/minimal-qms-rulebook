@@ -62,6 +62,8 @@ exported before the review; the operating and service guide in outline. Software
 - [ ] Is the control for every risk in the design?
 - [ ] Does every part have a supplier, is it in stock, and can the chosen assembler build
       with it?
+- [ ] Is any part on the BOM obsolete in the OTS library? If so, does the stock on hand cover
+      the planned builds, with the count recorded (SOP-005 section 5b)?
 - [ ] Is anything new or unproven, and has it been prototyped or analyzed?
 - [ ] Could the product be bought, built and tested from the build package alone?
 - [ ] Does the operating and service guide say what the product is for and not for, and carry
@@ -86,6 +88,8 @@ and the incoming inspection records only where kept, SOP-006); the build documen
 - [ ] Was the test equipment fit for use, with calibration in date?
 - [ ] Where a unit is traced, does its trace record resolve to inspected parts?
 - [ ] Did anything pass but behave unexpectedly, and is it recorded?
+- [ ] Is any part on the BOM no longer sold? Is the stock count stated, and is the replacement
+      recorded for the next revision (SOP-005 section 5b)?
 - [ ] Risks: does every risk have an end status with its date and evidence: closed, accepted
       (by whom) or transferred to an item that is not released? A risk still open is a decision
       for this review; the product is not released with an open risk.
