@@ -31,6 +31,9 @@ Every item on a BOM has a part number (PN). The rules, whatever the format:
 - Custom PNs are scoped to the project; bought (OTS) PNs are shared across projects.
 - An assembly has sub-parts or requires an assembly or modification instruction. A PCB
   ordered already assembled is an assembly.
+- A custom circuit board is named by what is bought: on a BOM its category is `PCBA` when it is
+  ordered assembled (the usual case) and `PCB` when it is ordered bare. Its PN follows the
+  rules above: a PCBA has an assembly PN, a bare PCB a part PN.
 
 | Type | Kept in |
 |---|---|
@@ -179,7 +182,8 @@ The variant, software and tag rules are a minimalQMS choice.*
   (`03_build_package/<PN>-A01_bom_rev_<X>.csv`, source `02_design/build_document/bom.csv`),
   read from the CAD tools. The source holds, per line (SOP-002-A02): `ref` (the callout used
   in the assembly instruction), `internal_pn`, `rev` (custom parts), `description`, `category`
-  (`Custom (part)`, `Custom (assembly)` or `OTS`), `class`, `match` and `match_check` (what
+  (`Custom (part)`, `Custom (assembly)`, `PCBA`, `PCB` or `OTS`; `PCBA` and `PCB` are custom
+  circuit boards, section 3), `class`, `match` and `match_check` (what
   must match, section 4), `qty`, `unit` in capitals (`EA`), `manufacturer`, `manufacturer_pn`,
   `supplier`, `supplier_pn`, `link`, `unit_price`, `pack_qty`, `currency`, `price_date`,
   `cad_source`, `notes`. A cell that does not apply is left empty or holds `-`. The issued A01
