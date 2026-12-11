@@ -20,6 +20,7 @@ import csv
 import datetime as dt
 import html
 import io
+import os
 import re
 import sys
 import subprocess
@@ -54,6 +55,8 @@ def sh(*a):
 
 
 SHA = sh("git", "rev-parse", "HEAD")
+# The branch the pages are built from: in CI the pushed branch (the checkout may be detached), locally the one checked out.
+BRANCH = (os.environ.get("GITHUB_REF_NAME") if os.environ.get("GITHUB_REF_TYPE") == "branch" else None) or     sh("git", "rev-parse", "--abbrev-ref", "HEAD").replace("HEAD", "")
 REMOTE = re.sub(r"\.git$", "", sh("git", "remote", "get-url", "origin"))
 ONLINE = bool(SHA and REMOTE.startswith("https://"))
 TRACKED = [f for f in sh("git", "ls-files").splitlines() if f] or [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file() and ".git/" not in p.as_posix()]
@@ -784,6 +787,8 @@ def main():
             ("Project overview", "README.md")] if (ROOT / p).exists()]
 
     commit = f"<a href='{E(REMOTE)}/commit/{SHA}'>{SHA[:7]}</a>" if ONLINE else E(SHA[:7])
+    branch = (f"<a href='{E(REMOTE)}/tree/{E(BRANCH)}'>{E(BRANCH)}</a>" if ONLINE else E(BRANCH)) if BRANCH else ""
+    built_from = f"branch {branch}, commit {commit}" if branch else f"commit {commit}"
     fut = rows("02_design/future_improvements.csv") if (ROOT / "02_design/future_improvements.csv").exists() else []
     marked = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("02_design/build_document/redlines/*_redlined.pdf"))
     released = {re.sub(r"_rev_.*", "", Path(x).name): x for x in (p.relative_to(ROOT).as_posix() for p in ROOT.glob("03_build_package/*.pdf"))}
@@ -794,8 +799,10 @@ def main():
         f"<header><div class='crumb'>Project lifecycle tracker</div><h1>{E(str(name))}</h1>"
         f"<p class='goal'>{E(str(plan.get('goal', '')))}</p>"
         f"<p class='meta'>Involvement: {E(str(plan.get('involvement', '-')))} · "
-        f"minimalQMS revision {E(str(plan.get('qms_rev', '-')))} · generated {today} from commit {commit}</p>"
-        "</header>",
+        f"minimalQMS revision {E(str(plan.get('qms_rev', '-')))} · generated {today} from {built_from}</p>"
+        + (f"<p class='meta'><b>Work in progress:</b> this page shows branch <code>{E(BRANCH)}</code>, not yet merged into "
+           "<code>main</code>, where the approved records are.</p>" if BRANCH and BRANCH != "main" else "")
+        + "</header>",
         banner,
         "<div class='tiles'>" + "".join(f"<div class='tile'><div class='tl'>{E(t)}</div><div class='tv'>{E(v)}</div><div class='ts'>{E(s)}</div></div>"
                                         for t, v, s in tiles) + "</div>",

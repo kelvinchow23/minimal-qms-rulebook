@@ -65,8 +65,8 @@ updated to, `main` (SOP-004 section 4). What each release contains is in `CHANGE
    sequence, with the person's words that asked for it. A GitHub issue (SOP-001-A01) may hold
    the discussion; the register line names it. An agent may draft the ECR from a conversation;
    the author confirms it.
-2. **Change.** Make the change on a branch, limited to one ECR. Use the commit format in
-   `AGENTS.md`.
+2. **Change.** Make the change on a branch named `ecr/<nnn>-<short-name>` (e.g.
+   `ecr/006-stacked-sensor-pcb`), limited to one ECR. Use the commit format in `AGENTS.md`.
 3. **Check.** The checks are run on every change: by the agent before it asks for review,
    or automatically (CI) where a team has set that up; minimalQMS ships none. The result is
    shown with the change. A failed check blocks the change unless a deviation is approved

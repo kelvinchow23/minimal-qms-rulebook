@@ -38,9 +38,18 @@ human for approval.
    gates are passed together in one approval and how light their records are (SOP-004
    section 3a, `gates.yaml`). Work on the current gate group only (rule 9). At
    **agent-driven**, G0 to G2 are one approval: talk design with the human, keep the worklog
-   and the documents up to date as you go, and bring the build package for that one approval
-   before anything is ordered; G3 and G4 close with one line once the first unit works. Write only what was discussed or is in the sources;
+   and the documents up to date as you go, and bring the design package (CAD, PCB files, make
+   files, BOM) for that one approval before anything is ordered; the assembly instructions, the
+   test procedure and the operating and service guide are written from the first build, for G3.
+   G3 and G4 close with one line once the first unit works. Write only what was discussed or is in the sources;
    mark anything undecided "not decided".
+   **One gate or several, the work runs in order** (SOP-004 section 3b): first the tracker
+   (`python tools/lifecycle.py`), then the scoping and planning records (`plan.yaml`,
+   `requirements.yaml`, `risks.csv`, and the design approaches with the one chosen, in
+   `worklog.md`), then the design. Show the human each planning record as you draft it, in a
+   few lines, without being asked; they decide whether to review it before design starts. This
+   holds for a new project, an adoption and a change request (for an ECR: the ECR line and
+   what it affects come first, on its branch).
 2. **Start each stage or gate by reading back what is already known,** then have an open
    conversation before asking specific questions (skip it if the human says so). Derive the
    scope, requirements, tests and other documents from that conversation and draft them in one
@@ -116,9 +125,17 @@ human for approval.
 
 - `tools/lifecycle.py` writes the project tracker (`lifecycle.html`) from the records: status and what is next, the
   gate timeline, what needs a decision, what is carried forward, requirements and risks, builds, and a key to every
-  kind of number. `.github/workflows/lifecycle.yml` publishes it with GitHub Pages on every change to `main` (the
-  human turns Pages on once: repository Settings, Pages, source "GitHub Actions"). Run the tool before a gate review
-  and read the page as the approver would: nothing may look open that is not.
+  kind of number. `.github/workflows/lifecycle.yml` publishes it with GitHub Pages on every change to `main` and to a
+  change-request branch (`ecr/<nnn>-<short-name>`, SOP-001 section 6), so the published page shows a change while it
+  is worked on. The page says which branch and commit it was built from. There is one Pages site, and it shows the
+  last branch published: after an ECR is merged, the next publish from `main` replaces it. Run the tool before a gate
+  review and read the page as the approver would: nothing may look open that is not.
+- **One-time repository setup, by the human** (tell them when the repository is first pushed, or when an ECR branch
+  is first pushed and the publish fails with "not allowed to deploy to github-pages"):
+  1. Settings, Pages, source "GitHub Actions".
+  2. Settings, Environments, `github-pages`, Deployment branches and tags: add the branch rule `ecr/*`. By default
+     the environment allows only `main`, and a publish from an ECR branch is refused. With the GitHub CLI:
+     `gh api -X POST repos/<owner>/<repo>/environments/github-pages/deployment-branch-policies -f name='ecr/*' -f type=branch`.
 - `tools/redline_pdf.py` writes the marked-up redline PDFs after a build (SOP-004 section 10).
 - Keep the records in the words the tracker reads (minimalQMS `docs/INTERFACES.md`, "Status words"): at G3 every risk
   ends `closed`, `accepted` or `transferred`; a carried item says `later: <what closes it>`; at G4 `plan.yaml` gets
@@ -160,7 +177,8 @@ Activities: `planning`, `requirements`, `design`, `part_selection`, `purchasing`
   appendices `-A01_bom`, `-A02_make_files`, `-A03_test`,
   `-A04_traveller`, `-A05_incoming`, `-A06_software`
   (SOP-004 section 9). A04 and A05 also come as CSV for an agent to fill, each recording the CAD version
-  it came from. Export the make files before the G2 review.
+  it came from. Export the make files and the BOM before the G2 review; write the instruction, A03 and A04
+  from the first build (SOP-004 section 9).
 - Lists that grow are CSV or YAML, not Markdown tables.
 - Records are plain text a person could read in 20 years.
 - Canadian English spelling.

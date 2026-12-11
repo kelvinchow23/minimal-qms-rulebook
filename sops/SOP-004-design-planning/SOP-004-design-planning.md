@@ -29,14 +29,17 @@ before the next stage starts. Gates are the stage reviews ISO 9001 refers to.
 |---|---|---|---|
 | Scope | **G0** | Scope approved | `plan.yaml`: goal, scope, make/buy, roles, target dates |
 | Requirements | **G1** | Requirements reviewed | `requirements.yaml` with a verification method for each requirement, and `risks.csv` |
-| Design | **G2** | Design freeze | Build document and all its appendices exported and reviewed against requirements and risks, including the make files and BOM; operating and service guide outlined (section 10); approved for build (SOP-002 section 5): parts may be ordered and first units built |
-| Build and verify | **G3** | Verified | Units built from the approved design and tested; results show the requirements are met (SOP-006, SOP-007); fixes found on the way are in the build document, and its revision is released; the operating and service guide is completed with what the build and tests showed (tagged, SOP-002 section 5) |
+| Design | **G2** | Design freeze | The design outputs needed to buy and make the parts, exported and reviewed against requirements and risks: the CAD, the PCB fabrication and assembly files, the make files (A02) and the BOM (A01); approved for build (SOP-002 section 5): parts may be ordered and first units built |
+| Build and verify | **G3** | Verified | Units built from the approved design and tested; results show the requirements are met (SOP-006, SOP-007); the assembly instruction, the test procedures (A03) and the traveller (A04) are written from the first build; fixes found on the way are in the build document, and its revision is released; the operating and service guide is written with what the build and tests showed (tagged, SOP-002 section 5) |
 | Release and close-out | **G4** | Released | Units released (SOP-007) with the operating and service guide issued; future improvements listed (section 11); what went wrong in the work, including errors made by agents, noted in `worklog.md`; scorecard compiled (section 8) |
 
 `gates.yaml` lists the records each gate requires. A gate is not passed with records missing.
 The gate checklists (SOP-004-A06) list the records and the questions answered at each gate.
 A gate that does not apply may be skipped, with the reason stated in `plan.yaml`.
-*Basis: ISO §8.3.2, §8.3.4, §8.6. The five gates are a minimalQMS choice.*
+*Basis: ISO §8.3.2, §8.3.4, §8.6. The five gates are a minimalQMS choice. Writing the
+assembly instruction, test procedures and guide from the first build, before release, is a
+minimalQMS choice (ISO §8.3.5 and §8.5.1 require them before production, not before the first
+unit).*
 
 ## 3a. Involvement levels
 Each product chooses how much the human signs off and how much the agent does and records,
@@ -53,10 +56,10 @@ product.
 |---|---|---|---|
 | Gates passed together | **G0 + G1 + G2** in one approval of the build package, before anything is ordered; **G3 + G4** closed with one recorded line once the first unit works in its intended use | **G0 + G1**, then **G2**, then **G3 + G4** | Each gate on its own (section 3) |
 | Requirements | 3 to 6 essential functions in `requirements.yaml`, each with how it is checked | Requirements and a short `risks.csv` | Full requirements, `risks.csv`, independent review |
-| Before design work | The agent drafts `plan.yaml`, `requirements.yaml` and `risks.csv` (not yet approved), then proposes two or three design approaches: for each, the requirements it meets, its cost and what is not known, with one recommended. The person chooses one before design work starts; the choice is recorded in `worklog.md` | G0 and G1 are passed first | G0 and G1 are passed first |
+| Before design work | The agent drafts `plan.yaml`, `requirements.yaml` and `risks.csv` (not yet approved, section 3b), then proposes two or three design approaches: for each, the requirements it meets, its cost and what is not known, with one recommended. The person chooses one before design work starts; the choice is recorded in `worklog.md` | G0 and G1 are passed first | G0 and G1 are passed first |
 | Design history | `worklog.md`: decisions and their reasons, written with the human as the work happens; each approval quoted in `plan.yaml`; no review record | `worklog.md` and one review record per gate (package and minutes in one file) | Review package and minutes per gate (SOP-003) |
-| Build document | Instructions, A01 BOM, A02 make files, A03 with the essential checks, A04 traveller | The same, with a test procedure for each requirement in A03 | The same, plus incoming inspection (A05) and traceability where required |
-| Operating and service guide | One page, written by the agent from the design conversation, then from the build | The same, reviewed at G2 and at G3 + G4 | Reviewed at G2, G3 and G4 |
+| Build document | At G2: A01 BOM and A02 make files. From the first build: instructions, A03 with the essential checks, A04 traveller | The same, with a test procedure for each requirement in A03 | The same, plus incoming inspection (A05) and traceability where required |
+| Operating and service guide | One page, written by the agent from the first build | The same, reviewed at G3 + G4 | Reviewed at G3 and G4 |
 | Verification | Essential functional checks only, listed in A03 | A test for each requirement (SOP-007) | Test procedures, results and release records (SOP-007) |
 | Validation | The G3 + G4 line: the first unit works in its intended use | At G3 + G4 | At G3 and G4 |
 | Release record | The G3 + G4 line; `release.yaml` only for a unit that goes to someone else | `release.yaml` for every unit (SOP-007) | `release.yaml` for every unit (SOP-007) |
@@ -69,6 +72,23 @@ and, per level, the gates passed together and the lighter records each level nee
 *Basis: ISO §8.3.2 (stages and controls set by the nature, duration and complexity of the
 work), §8.3.4, §7.5.1 (documented information to the extent necessary). The three levels are
 a minimalQMS choice.*
+
+## 3b. Order of work
+The work runs in the same order at every involvement level, also when several gates are passed
+in one approval:
+1. Bring the repository to the current release: render it for a new project or an adoption
+   (section 7a), or update it before a change request is raised (section 4).
+2. Run the tracker (`tools/lifecycle.py`), so the published page shows the work from its start.
+3. Draft the scoping and planning records: `plan.yaml`, `requirements.yaml` and `risks.csv`
+   (for a change request, its ECR line with what it affects, section 7), and a short design
+   plan: the design approaches with the one chosen, in `worklog.md`.
+4. Do the design.
+
+The agent shows each planning record to the person as it is drafted, at every level. The person
+decides whether to review the records before design starts; without a review they are approved
+with the gate group. The design stage ends with the design outputs listed for G2 (section 3).
+*Basis: ISO §8.3.2 (stages, with the inputs determined before the design), §8.3.3. The order
+and showing each record as it is drafted are a minimalQMS choice.*
 
 ## 4. Plan
 `plan.yaml` states the involvement level, the origin (a new design, or an existing one
@@ -204,14 +224,16 @@ unit cannot be rebuilt without them.
      parts measured from the unit) and bring the model to the CAD skill's standard.
   2. Identify everything that must be bought: the manufacturer's part, a supplier, whether it
      is still available, and a substitute where it is not. Allocate part numbers (SOP-002).
-  3. Write the build document from the unit and the CAD, taking the unit apart if needed.
+  3. Export the make files and the BOM from the CAD.
 
   Each inventory line ends as a BOM line, a make file, or "not needed" with a reason. Where
   the unit and the CAD differ, the difference is recorded with the decision on which is right.
 - **G2:** the package is reviewed as for a new design. Parts still not identified are listed;
   the build is not approved while one of them is needed to rebuild the unit.
-- **Build and verify:** one unit is rebuilt from the package alone. Anything that had to be
-  asked, or taken from the original unit, is a finding against the package. The rebuilt unit
+- **Build and verify:** one unit is rebuilt from the CAD, make files and BOM alone, and the
+  assembly instruction is written from that rebuild, with the original unit beside it where
+  needed. Anything that had to be asked, or taken from the original unit, is a finding against
+  the package. The rebuilt unit
   is tested against the requirements, beside the original where there is one.
 - **Revision:** the first released revision is A. The as-found state has no revision.
 
@@ -241,9 +263,10 @@ flat, with no subfolders:
   test procedures (SOP-006, SOP-007), A04 build traveller and A05 incoming inspection record
   (SOP-006), A06 software or firmware with its version, once released;
 
-The make files are exported before the G2 review, so the approver reviews the actual outputs;
-approval freezes those versions for the first builds, and the CAD versions are marked after
-approval. A fix found while building is made in the build document and its make files and
+The make files and the BOM are exported before the G2 review, so the approver reviews the
+actual outputs; approval freezes those versions for the first builds, and the CAD versions are
+marked after approval. The assembly instruction, A03 and A04 are written from the first build,
+while the unit is built and tested, and are reviewed at G3. A fix found while building is made in the build document and its make files and
 re-exported (SOP-002 section 5); the revision is released at G3 with the versions that
 passed. G2 freezes
 the hardware: what must be bought and made. Software and firmware that only run on the
@@ -256,7 +279,7 @@ format (e.g. Fusion `.f3d` for each custom part) and the top assembly as STEP, s
 survives losing access to the CAD tool's cloud; the CAD versions are recorded in the A02
 README and the review minutes. Design sources remain in `02_design/`. Large binary files are stored with Git LFS. The
 package is complete when the product can be bought, made, built and tested from it alone.
-It is approved for build at G2 and released at G3.
+Its BOM and make files are approved for build at G2, and the whole package is released at G3.
 *Basis: ISO §8.3.5, §8.5.1. The folder and its contents are a minimalQMS choice.*
 
 ## 10. Operating and service guide
@@ -265,14 +288,14 @@ Each product has one short guide for the person who uses and looks after a unit
 output, like the build document, but it is not part of the build package: the build package
 is for whoever makes the unit, and the guide goes with the unit. It carries the product's
 revision and is reviewed in the existing gate reviews; it has no gate or approval of its own.
-- **G2, outline:** what the product is for and not for, the limits from the requirements, every
-  warning a risk control relies on (a control that is a label or an instruction has to be
-  written somewhere before the design is approved), the software the unit needs, and the parts
-  expected to need service with how they are reached. Writing the service section before the
-  freeze is a check on access.
-- **G3, completed:** the conditions of use that building and testing showed (e.g. a settling
-  time, a pinch point, a reading that is only relative), each with a label on the unit where
-  one is needed, what normal operation looks like, and the service steps as tried on a unit.
+- **G2, no guide yet:** every warning a risk control relies on is stated in the control column
+  of `risks.csv` before the design is approved, and the design review checks that each part
+  expected to need service can be reached.
+- **G3, written:** from the first build and its tests: what the product is for and not for, the
+  limits from the requirements, every warning from `risks.csv`, the software the unit needs, the
+  conditions of use that building and testing showed (e.g. a settling time, a pinch point, a
+  reading that is only relative), each with a label on the unit where one is needed, what
+  normal operation looks like, and the service steps as tried on a unit.
 - **G4, issued:** released with the units, under the product's revision.
 
 **Redlines.** A correction to a build document found while building or testing is a redline:

@@ -28,6 +28,22 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
   and G2 pass in one approval, so nothing made the scope and requirements come before the design;
   on the plate resort base the design was reworked before any scope or requirement was written.
   The balanced and human-driven levels already pass G0 and G1 first.
+- **Order of work, at every level** (SOP-004 section 3b). Even when G0 to G2 pass in one
+  approval, the work runs in order: the repository brought to the current release, the tracker,
+  the scoping and planning records (plan, requirements, risks, the chosen design approach), then
+  the design. The agent shows each planning record as it is drafted; the person decides whether to
+  review them before design. Holds for a new project, an adoption and a change request.
+- **G2 freezes the CAD, PCB files, make files and BOM; the rest is written from the first build**
+  (SOP-004 sections 3, 3a, 7a, 9, 10; A02, A06, A08; SOP-006 section 4; SOP-007 section 3). The
+  assembly instruction, the test procedures (A03), the traveller (A04) and the operating and
+  service guide are written from the first build and required at G3, at every level, so the
+  design stage stops at the CAD and the PCB.
+- **The published tracker follows change-request branches** (product template
+  `lifecycle.yml`, `tools/lifecycle.py`, `AGENTS.md`; SOP-001 section 6). The tracker is
+  published on push to `main` and to `ecr/**`, and its header names the branch and commit it was
+  built from, with a work-in-progress line on any branch other than `main`. ECR branches are named
+  `ecr/<nnn>-<short-name>`. Each product repository needs a one-time setting: the `github-pages`
+  environment must allow `ecr/*`. One Pages site shows the last branch published.
 
 ## QMS-rev-A (1.0.0), released 2026-12-07
 
