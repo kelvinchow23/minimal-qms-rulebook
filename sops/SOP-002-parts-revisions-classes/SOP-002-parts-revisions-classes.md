@@ -112,8 +112,17 @@ no longer to be used stays in the library; its notes start with `Obsolete:` and 
 reason: it is a bad part, it is no longer sold, its supplier is no longer approved, or
 another part replaces it. The library's check fails when a part number is removed. Because
 nothing is ever removed, the library has no releases: every project uses it as it is on its
-`main`, whichever minimalQMS release the project runs under (SOP-004 section 4). State
-changes follow SOP-001.
+`main`, whichever minimalQMS release the project runs under (SOP-004 section 4).
+
+The library is a shared register, like a shared spreadsheet: it ties an internal number to a
+supplier's part and its data, and needs no protection. A new part, or a correction to a
+row's description or supplier data, goes straight onto its `main`, by anyone, an agent
+included: pull, add the row with the library's `new_pn.py`, run the library's check, and push
+at once, with no branch, pull request or review. A part number held on a branch is taken
+again by the next branch cut from the same `main`. The organization's private copy (models
+and prices that are not public) is kept the same way. Do not hold a part back because a
+product may not use it: an unused part costs nothing. Marking a part `Obsolete:` changes what
+products may use, and follows SOP-001.
 *Basis: ISO §8.5.2, §7.5.3, §8.3.4 (verification before release). Using git as the record of
 state, and releasing after the first units are verified, are minimalQMS choices.*
 

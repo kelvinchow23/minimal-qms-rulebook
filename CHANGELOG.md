@@ -6,6 +6,15 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **New OTS parts go straight onto the library's `main`** (SOP-002 section 5, SOP-001 section 6,
+  `AGENTS.md` hard rule 1). The OTS library is a shared register that ties an internal number to
+  a supplier's part, like a shared spreadsheet, and needs no review: a new part, or a correction
+  to its supplier data, is pulled, added with `new_pn.py`, checked and pushed at once, by anyone,
+  an agent included. Marking a part obsolete still follows SOP-001. Parts held on branches until
+  their product's review were taking the same numbers: the lab sensor node and the plate resort
+  both took ECJ-0005 to ECJ-0007, ECS-0001 and HWB-0037, and the plate resort and the
+  photoreactor both took ECJ-0012.
+
 - **A part no longer sold** (SOP-005 section 5b, gate checklists G2 and G3). When an OTS part on a
   BOM is discontinued with no listed alternate: mark it obsolete in the library, count the stock
   on hand and record it as a risk, and record the replacement as a future improvement. A design may
