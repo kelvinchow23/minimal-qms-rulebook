@@ -185,7 +185,10 @@ The variant, software and tag rules are a minimalQMS choice.*
 
 ## 9. Records
 - Product repo: one BOM per assembly, issued as appendix A01 of its build document
-  (`03_build_package/<PN>-A01_bom_rev_<X>.csv`, source `02_design/build_document/bom.csv`),
+  (`03_build_package/<PN>_<short-name>/<PN>-A01_bom_rev_<X>.csv`, source
+  `02_design/build_document/<PN>_<short-name>/bom.csv`). An assembly BOM lists only the
+  assembly's direct parts; a sub-assembly is one line, by its PN. The top assembly also issues
+  the purchasing BOM, flattened from them (SOP-004 section 9). Each BOM is
   read from the CAD tools. The source holds, per line (SOP-002-A02): `ref` (the callout used
   in the assembly instruction), `internal_pn`, `rev` (custom parts), `description`, `category`
   (`Custom (part)`, `Custom (assembly)` or `OTS`), `class`, `match` and `match_check` (what

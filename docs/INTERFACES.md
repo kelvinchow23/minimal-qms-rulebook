@@ -23,15 +23,18 @@ worklog.md                      SOP-003  check-ins and notable working decisions
   as_found/                     SOP-004  adopted designs only: the design as found (CAD
                                          copy, documents, photos if any), kept unedited, and
                                          inventory.csv (SOP-004-A07)
-  build_document/               SOP-006  sources of each build document: steps, pictures,
-                                         bom.csv, inspection_checks.csv, CAD/ECAD exports
-  build_document/redlines.csv   SOP-004  RL-nnn: fixes to the build document found while building
+  build_document/               SOP-006  sources of the build documents, one folder per in-house
+    <PN>_<short-name>/                   assembly: steps, pictures, bom.csv (its direct parts),
+                                         inspection_checks.csv, CAD/ECAD exports
+  build_document/redlines.csv   SOP-004  RL-nnn: fixes to a build document found while building
   test_procedures/TP-nnn.md     SOP-007  test procedure and analysis sources, test tools
   software/                     SOP-004  software and firmware source
   future_improvements.csv       SOP-004  FI-nnn: what could be better and can wait
-03_build_package/               SOP-004  the build documents only, flat (no subfolders)
+03_build_package/               SOP-004  the build documents only, one folder per in-house assembly
+ <PN>_<short-name>/                      e.g. PRX-A-0002_base/; holds that assembly's document:
   <PN>_assembly_instructions_rev_<X>.pdf               SOP-006  build document: the assembly instruction
-  <PN>-A01_bom_rev_<X>.csv       SOP-002  appendix: BOM for ordering
+  <PN>-A01_bom_rev_<X>.csv       SOP-002  appendix: assembly BOM, its direct parts (a sub-assembly is one line)
+  <PN>-A01_bom_flat_rev_<X>.csv  SOP-002  top assembly only: purchasing BOM, every part of one unit
   <PN>-A02_make_files_rev_<X>.zip SOP-004 appendix: STL, drawings, Gerbers (with CAD version); from G3
                                          the sliced plates (3MF) the verified units were printed from
   <PN>-A03_test_rev_<X>.pdf SOP-006/007 appendix: incoming, in-process and
