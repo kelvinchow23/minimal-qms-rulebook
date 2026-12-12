@@ -36,6 +36,11 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
   and G2 pass in one approval, so nothing made the scope and requirements come before the design;
   on the plate resort base the design was reworked before any scope or requirement was written.
   The balanced and human-driven levels already pass G0 and G1 first.
+- **Tracker: the released revision comes from the released files** (`tools/lifecycle.py`). The
+  tracker read the revision from the last build record, so a revision released without a build
+  (documents only) never showed: the lab sensor node read "revision A released" after rev B. It
+  now takes the latest revision with released files in `03_build_package/`
+  (`<PN>..._rev_<X>_<YYMMDD>`) and that release's date, and falls back to the build record.
 
 ## QMS-rev-A (1.0.0), released 2026-12-07
 
