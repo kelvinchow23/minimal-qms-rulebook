@@ -6,6 +6,14 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **One folder per assembly, and a purchasing BOM** (SOP-004 section 9, SOP-002 section 9,
+  SOP-006 section 4). `03_build_package/` and `02_design/build_document/` hold one folder per
+  in-house assembly, `<PN>_<short-name>/`, with that assembly's build document, appendices and
+  sources, so a sub-assembly's document is reused unchanged by another variant. Each assembly BOM
+  lists its direct parts; a sub-assembly is one line. The top assembly also issues a purchasing
+  BOM, `<PN>-A01_bom_flat_rev_<X>.csv`, flattened from the assembly BOMs: every part of one unit
+  with its total quantity and where it is used. First used by the plate resort (base, tower, top).
+
 - **New OTS parts go straight onto the library's `main`** (SOP-002 section 5, SOP-001 section 6,
   `AGENTS.md` hard rule 1). The OTS library is a shared register that ties an internal number to
   a supplier's part, like a shared spreadsheet, and needs no review: a new part, or a correction

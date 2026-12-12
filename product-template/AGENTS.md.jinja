@@ -156,10 +156,12 @@ Activities: `planning`, `requirements`, `design`, `part_selection`, `purchasing`
   or the build records show. Ask at each gate; never assume a document was read because a
   review that lists it was approved.
 - Tools: MCAD is {{ mcad_tool }}, ECAD is {{ ecad_tool }}. Design sources live in `02_design/`;
-  `03_build_package/` holds only the build documents, flat: `<PN>_assembly_instructions_rev_<X>.pdf` and its
+  `03_build_package/` holds only the build documents, one folder per in-house assembly
+  (`<PN>_<short-name>/`): `<PN>_assembly_instructions_rev_<X>.pdf` and its
   appendices `-A01_bom`, `-A02_make_files`, `-A03_test`,
   `-A04_traveller`, `-A05_incoming`, `-A06_software`
-  (SOP-004 section 9). A04 and A05 also come as CSV for an agent to fill, each recording the CAD version
+  (SOP-004 section 9). The top assembly's folder also has the purchasing BOM, `-A01_bom_flat`,
+  generated from the assembly BOMs. A04 and A05 also come as CSV for an agent to fill, each recording the CAD version
   it came from. Export the make files before the G2 review.
 - Lists that grow are CSV or YAML, not Markdown tables.
 - Records are plain text a person could read in 20 years.
