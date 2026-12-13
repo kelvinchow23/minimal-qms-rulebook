@@ -128,6 +128,13 @@ of date.
    and approval. During each stage, ask the human the questions in that gate's checklist
    (SOP-004-A06) as the work makes them relevant, rather than all at once at the gate.
 
+10. **Working copies go in one folder.** The repos are cloned side by side in one parent
+   folder, and only clones go there. A session that needs its own checkout (a git
+   worktree) makes it in `_worktrees/` in that parent folder, named for its repo and branch,
+   or in the session's own temporary folder. When its pull request is merged or closed, the
+   session removes the worktree (`git worktree remove`), once nothing in it is uncommitted or
+   unpushed. Never leave a worktree beside the repos.
+
 ## Time tracking
 
 At the end of each work session, add the session's time to the `worklog.md` entry
