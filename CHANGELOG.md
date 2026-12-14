@@ -6,6 +6,16 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **The project tracker follows the work, on every branch** (template `lifecycle.yml`, new
+  `tools/tracker_site.py`, `README.md`, `AGENTS.md`). It was published only from `main`, so it showed the
+  released state while gate work and change requests sat on branches, and Pages was left for the human to turn
+  on, so two of three projects never had one. kc, 2026-12-14: "If it's just in main, it's only in released
+  state ever; that makes zero sense. The point is to assist it during the lifecycle." Now every push to any
+  branch publishes one tracker per branch (`main` and every unmerged branch changed in the last 30 days), the
+  front page is the branch that changed last, a bar on each page links to the others, the link is the first
+  line of the README, and the agent turns Pages on when the repository is first pushed. Replaces the `ecr/**`
+  trigger in #82. In use on the lab sensor node, the photoreactor and the plate resort.
+
 - **One folder per assembly, and a purchasing BOM** (SOP-004 section 9, SOP-002 section 9,
   SOP-006 section 4). `03_build_package/` and `02_design/build_document/` hold one folder per
   in-house assembly, `<PN>_<short-name>/`, with that assembly's build document, appendices and
