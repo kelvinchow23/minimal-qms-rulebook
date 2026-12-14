@@ -6,6 +6,15 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **The organization's purchasing system may be the purchase list** (SOP-005 section 4a, SOP-006
+  sections 3, 5, 6 and 9, SOP-004-A01 `purchase_list`). A product keeps no `purchases.csv` when the
+  organization's system already holds each line's PN, quantity, supplier, link, order date, order
+  reference and what it is for, searchable by build. Builds then list order references in
+  `build.yaml`; incoming inspection and trace records name the order reference and PN; receipt is
+  recorded only by the incoming inspection of critical parts; the organization keeps a copy of each
+  order outside its system. Copying every purchase line into each product repo duplicated the
+  organization's purchasing system (an Airtable base whose lines carry the build and internal PN).
+
 - **One folder per assembly, and a purchasing BOM** (SOP-004 section 9, SOP-002 section 9,
   SOP-006 section 4). `03_build_package/` and `02_design/build_document/` hold one folder per
   in-house assembly, `<PN>_<short-name>/`, with that assembly's build document, appendices and
