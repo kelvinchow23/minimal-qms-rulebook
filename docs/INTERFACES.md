@@ -207,15 +207,17 @@ an activity of the product and has no scorecard row.
 
 | Column | Values | Used in |
 |---|---|---|
-| `class` | `A` / `B` / `C` | OTS library and BOM sources; sets the A01 Purchasing column |
+| `class` | `A` critical / `B` key / `C` standard (SOP-002 section 6) | OTS library and BOM sources; sets the A01 Purchasing column |
+| words instead of a blank | `none`, `not given` (the supplier does not say, e.g. a McMaster-Carr manufacturer), `on request` (a price that is not public), `not checked` (not looked up yet); no OTS library cell is blank | OTS `parts/CCC.csv` |
+| `qty` `A/R` | as required (threadlocker, glue, cable ties): one pack per build | BOM `bom.csv` |
 | OTS `notes` starting `Obsolete` | e.g. `Obsolete: discontinued; use HWB-0012` | OTS parts have no lifecycle column; an obsolete part keeps its PN and row (SOP-002 section 5) |
 | `unit_price` | price of **one piece**, with `currency` and `price_date` | OTS `parts/CCC.csv`, BOM sources |
-| OTS `notes` starting `Price on request` | e.g. `Price on request: request a quote from the supplier`; `unit_price` and `price_date` blank | a public OTS part whose price is not public; the price is a price row (same PN, price columns and a source note) in the private OTS library (SOP-005 section 6) |
+| OTS `notes` starting `Price on request` | e.g. `Price on request: request a quote from the supplier`; `unit_price`, `currency` and `price_date` `on request` | a public OTS part whose price is not public; the price is a price row (same PN, price columns and a source note) in the private OTS library (SOP-005 section 6) |
 | `pack_qty` | pieces per orderable pack, whole number ≥ 1 (`1` if sold singly); the pack price is `unit_price × pack_qty` | OTS `parts/CCC.csv` only; custom parts are one piece per item |
 | purchasing columns | `manufacturer, manufacturer_pn, supplier, supplier_pn, link, unit_price, pack_qty, currency, price_date`: same names and order in both places, one value per cell (no `mpn`) | OTS `parts/CCC.csv`, BOM `bom.csv` |
-| what must match | `match` (`mpn` or `spec`, `-` for custom parts) and `match_check` (the design feature to check when a `spec` part differs, or `-`); replaces `exact_part` (SOP-002 section 4) | BOM `bom.csv` |
-| alternates | `alternates`: approved drop-in MPNs for the PN, `<manufacturer> <MPN>` separated by `; `, blank for none (SOP-002 section 4) | OTS `parts/CCC.csv` |
-| `model`, `model_source` | `model`: blank (no 3D model yet), `supplier` (the supplier's or manufacturer's own model), `drawing` (built from the manufacturer's drawing, datasheet or board file), `community` (someone else's model) or `ghost` (not modelled on purpose; an empty design so the CAD BOM is complete). `model_source`: the web page the model or drawing came from. One model per PN, shared by every product; where it lives in the organization's CAD is `models.csv` (`pn, fusion_design, fusion_link, notes`) in the private OTS library | OTS `parts/CCC.csv` only |
+| what must match | `match` (`mpn` or `spec`, `-` for custom parts) and `match_check` (the design feature to check when a `spec` part differs, or `-`); replaces `exact_part` (SOP-002 section 4) | BOM `bom.csv`; OTS `parts/CCC.csv` (`match` only) |
+| alternates | `alternates`: approved drop-in MPNs for the PN, `<manufacturer> <MPN>` separated by `; `, or `none` (SOP-002 section 4) | OTS `parts/CCC.csv` |
+| `model`, `model_source` | `model`: `none` (no 3D model; an empty design may stand in for it so the CAD BOM is complete), `supplier` (the supplier's or manufacturer's own model), `drawing` (built from the manufacturer's drawing, datasheet or board file), or `community` (someone else's model). `model_source`: the web page the model or drawing came from, or `none`. One model per PN, shared by every product; where it lives in the organization's CAD is `models.csv` (`pn, fusion_design, fusion_link, notes`) in the private OTS library | OTS `parts/CCC.csv` only |
 | `description` | one line, what the part is first, then key specs; fasteners `Type, size, [style, ]material` (e.g. `Screw, M3 x 6 mm, button head hex drive, 18-8 stainless`) | OTS `parts/CCC.csv`, BOM |
 | `qty` (purchases) | pieces, not packs: 2 packs of 100 is `200` | purchases.csv |
 | `result` | `pass` / `fail` / `na` | incoming inspection record, test_results.csv |
