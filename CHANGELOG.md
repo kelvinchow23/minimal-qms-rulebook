@@ -6,6 +6,13 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **Part classes A to C by risk** (SOP-002 section 6, SOP-005 sections 4 and 5a). A critical
+  (safety: mains wiring, protection devices, power supplies; new), B key (the old A), C standard
+  (the old B and C). Consumables are not a class. Class A is bought from an approved supplier
+  only, with its ratings, certification mark and datasheet kept. The OTS library gives each part
+  its `match`, writes words instead of blank cells (`none`, `not given`, `on request`, `not
+  checked`), shows no model as `none`, and reads a BOM quantity `A/R` as one pack per build
+  (`docs/INTERFACES.md`). Product BOMs take the new letters when they update to this release.
 - **One folder per assembly, and a purchasing BOM** (SOP-004 section 9, SOP-002 section 9,
   SOP-006 section 4). `03_build_package/` and `02_design/build_document/` hold one folder per
   in-house assembly, `<PN>_<short-name>/`, with that assembly's build document, appendices and
