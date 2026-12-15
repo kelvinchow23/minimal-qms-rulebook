@@ -46,8 +46,9 @@ section).
    - Read out the parts needed for that many units as a short list (part, quantity) and ask
      what is already on hand. Record the count in `builds/B00n/stock.csv`. There may be a shared
      inventory (organization add-on); otherwise the count is the person's.
-   - Run the ordering tool on the BOM source, `02_design/build_document/bom.csv`. The issued A01
-     in `03_build_package/` is the same BOM written for a person; the tool does not read it.
+   - Run the ordering tool on the BOM sources in `02_design/build_document/`, or order from the
+     purchasing BOM (`-A01_bom_flat`) in the top assembly's folder of `03_build_package/`, which
+     counts every part of one unit through its sub-assemblies.
    - Before the order sheet, raise what the person should decide: a part an earlier build
      replaced (which one to buy this time; a part that differs from its BOM line is a deviation
      they approve); the lines where the BOM allows any matching part, with the listed part's
