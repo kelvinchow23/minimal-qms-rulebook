@@ -10,7 +10,7 @@ config:                        # revision of every made part and firmware used
   PRX-0004: C
   PRX-0006: v1.2.0
 units: [PRX-A-0001-261202A, PRX-A-0001-261202B]   # may be added at assembly
-purchases: [P-0012, P-0013]    # purchase lines bought for this build (purchases.csv)
+purchases: [P-0012, P-0013]    # purchase lines bought for this build (purchases.csv), or order_refs (SOP-005 section 4a)
 from_stock:                    # parts taken from stock, not bought for this build
   - {pn: ECM-0004, qty: 2, source: "Mouser order 4100, 2026-10-02"}
   - {pn: ECP-0001, qty: 1, source: unknown, check: "marking 1260 matches the BOM; undamaged; powers the unit in TP-002 (kc, 2026-12-01)"}   # SOP-005 section 5a

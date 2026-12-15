@@ -21,7 +21,7 @@ purchase.
 All items and services bought for a product: parts, PCBs, printing and machining. The
 organization's ordering process is outside this procedure. Requisitions, POs, approvals
 and invoices remain in the organization's own systems; the product repo keeps a list that
-refers to them.
+refers to them, or names the organization's system as the purchase list (section 4a).
 *Basis: minimalQMS choice*
 
 ## 3. Suppliers
@@ -73,13 +73,37 @@ not be used in a build.
 *Basis: ISO §8.4.3, §8.5.2. Referring to external records instead of copying them is a
 minimalQMS choice.*
 
+## 4a. Purchase list kept in the organization's system
+A product may keep no `purchases.csv` when the organization's purchasing system already holds,
+for every line ordered: the PN, description, quantity, supplier and item link; the order date
+and `order_ref`; and what the line is for (the product and build, e.g. `LSN-A-0001 build B002`,
+or `proto`), in a field that can be searched. The product repo then says so once, in its plan
+(SOP-004, `purchase_list`), naming the system, and:
+- each build lists the `order_ref`s it was bought on in `build.yaml` (`purchases`), instead of
+  purchase line IDs;
+- an incoming inspection record (SOP-006 section 3) and a trace record (SOP-006 section 6)
+  name the `order_ref` and the PN where they would name a purchase line;
+- receipt is recorded only where it matters: by the incoming inspection record of a critical
+  part. Other parts need no receipt record;
+- the organization keeps a copy of each order outside its system (e.g. the requisition PDF, or
+  a list of `order_ref`s with supplier, date and total in its lab repository), so the trace
+  survives a change of system or the loss of access to it.
+
+A class A part, or a product whose traceability to purchases is required (SOP-006 section 6),
+needs the supplier's lot or job number where the system cannot hold it: record it on the
+incoming inspection record.
+*Basis: ISO §8.4.3, §7.5.3 (documented information may be kept in any medium). Not copying the
+organization's records into the product repo is a minimalQMS choice.*
+
 ## 5. Ordering for a build
 1. Generate the purchasing upload files with the OTS library's `requisition.py`, from
    `bom.csv` and the build quantity. It produces one file per supplier in the purchasing
    system's upload format, less stock on hand.
 2. Check the files, then upload them to the organization's purchasing system.
 3. Record each placed order with the OTS library's `record_order.py`. It adds the
-   `purchases.csv` lines and stores the uploaded file in `purchasing/requisitions/`.
+   `purchases.csv` lines and stores the uploaded file in `purchasing/requisitions/`. Where
+   the purchase list is kept in the organization's system (section 4a), skip this step and
+   add the `order_ref` to the build's `build.yaml` instead.
 
 *Basis: minimalQMS choice*
 
@@ -130,8 +154,9 @@ Building beyond the stock requires the replacement, through an ECR once the desi
 *Basis: minimalQMS choice*
 
 ## 7. Records
-`purchases.csv` and the uploaded files in `purchasing/requisitions/` (product repo), and
-`suppliers.csv` (lab repository), are controlled under SOP-001. The organization keeps
+`purchases.csv` and the uploaded files in `purchasing/requisitions/` (product repo), or the
+copy of each order kept under section 4a, and `suppliers.csv` (lab repository), are controlled
+under SOP-001. The organization keeps
 the documents behind each `order_ref` for the same retention period, and retrieves them
 by reference when required.
 *Basis: ISO §7.5.3*

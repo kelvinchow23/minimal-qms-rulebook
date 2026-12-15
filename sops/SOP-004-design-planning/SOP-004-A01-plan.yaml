@@ -12,6 +12,7 @@ scope:
 make_buy:                    # what's made in-house vs bought
   - {item: PRX-0002, decision: make, note: "fabricated by an outside PCB house"}
 roles: roles.yaml
+purchase_list: purchases.csv # or the organization's purchasing system, by name (SOP-005 section 4a), e.g. "Airtable All Purchases"
 gates:
   - {gate: G0, target: YYYY-MM-DD, actual: null, approval: null}
   - {gate: G1, target: YYYY-MM-DD, actual: null, approval: null}

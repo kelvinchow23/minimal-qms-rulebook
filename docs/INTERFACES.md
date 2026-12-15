@@ -226,7 +226,7 @@ an activity of the product and has no scorecard row.
 | `status` (supplier) | `approved` / `conditional` / `removed` | lab repository suppliers.csv |
 | dates | ISO format `YYYY-MM-DD`, the actual date, never backdated | everywhere |
 | people | the `id` from `roles.yaml` | everywhere |
-| `order_ref` | the organization's own requisition or PO number; the documents stay in its own system | purchases.csv |
+| `order_ref` | the organization's own requisition or PO number; the documents stay in its own system. Where the purchase list is the organization's system (SOP-005 section 4a), it stands in for the purchase line ID (`P-nnnn`) | purchases.csv; build.yaml, incoming inspection and trace records under SOP-005 section 4a |
 
 ## Who produces what for whom
 
@@ -234,7 +234,7 @@ an activity of the product and has no scorecard row.
 SOP-004 plan, requirements, risks ──► SOP-003 reviews check designs against them
 SOP-003 review approval ───────────► SOP-004 gate passed
 SOP-002 BOM (class) ──────────────► SOP-005 what to buy · SOP-006 what to inspect
-SOP-005 purchases.csv (P-nnnn) ────► SOP-006 inspection and trace.csv
+SOP-005 purchases.csv (P-nnnn), or order_ref (section 4a) ──► SOP-006 inspection and trace.csv
 SOP-006 inspection fail ───────────► SOP-008 NC record
 SOP-006 built units (serials) ─────► SOP-007 tests and release
 SOP-007 unit built wrong ──────────► SOP-008 NC record

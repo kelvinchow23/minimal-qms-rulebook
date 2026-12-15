@@ -31,6 +31,8 @@ approved supplier (SOP-005), are not inspected: the build and the tests find the
 If an assembly has no critical parts, it has no A05. The filled record, kept as
 `builds/B00n/incoming_<date>.csv` (or a scan of the signed sheet), is the only place an
 inspection result is recorded: `purchases.csv` names the record, it does not repeat the result.
+Where the purchase list is kept in the organization's system (SOP-005 section 4a), the record's
+`line_id` is the `order_ref` and the PN names the part; it is also the record of receipt.
 
 A purchased assembly receives its serial number at receipt (SOP-002 section 7). When a part
 fails, mark it, keep it apart from accepted stock, and raise an NC (SOP-008).
@@ -79,7 +81,8 @@ is printed). Open `builds/B00n/build.yaml` then, and complete it before assembly
   and CAD version it was built from, and the QMS revision in use;
 - configuration: the revision of every made part and the firmware version;
 - serial numbers to be built (SOP-002 section 7); they may be added at assembly;
-- purchase lines bought for the build, and parts taken from stock with where they came from
+- purchase lines bought for the build (or the `order_ref`s, under SOP-005 section 4a), and
+  parts taken from stock with where they came from
   and, where SOP-005 section 5a asks for one, the check that accepted them;
 - parts made in house: the sliced file or job, the machine (`EQ-nnn`) and the process it was
   qualified for (section 8), from the build's print log;
@@ -105,8 +108,8 @@ the build configuration in `build.yaml` and its build traveller. That is enough 
 traceability to purchases is required (by a customer, a regulation or the team).
 
 When it is required, `trace.csv` adds one row per unit per traced part: serial number, PN,
-revision, quantity, purchase line(s) (`P-nnnn`; parts of one PN pooled from several purchases
-list every line in the bin), and the sub-assembly's own serial number where it has one.
+revision, quantity, purchase line(s) (`P-nnnn`, or `order_ref` under SOP-005 section 4a; parts
+of one PN pooled from several purchases list every line in the bin), and the sub-assembly's own serial number where it has one.
 Parts of the same PN may be pooled from several purchases unless a batch itself matters (a lot
 or date code that may need recalling); stock is labelled with the PN and its purchase lines.
 A part from stock with no purchase line is traced to its `from_stock` entry in `build.yaml`.
@@ -156,6 +159,8 @@ instructions and the inspection checks are controlled under SOP-001. The checks 
 section 6) confirm that every
 purchase line of a critical part (section 3) used in a build has passed inspection, and, where
 `trace.csv` is kept (section 6), that each of its lines refers to an existing purchase line.
+Under SOP-005 section 4a the checks use the `order_ref`s in `build.yaml`, and the critical
+parts' purchase lines are checked by a person against the organization's system.
 
 ## Appendices
 Appendices are forms and templates that belong to this SOP. They carry the SOP's revision
