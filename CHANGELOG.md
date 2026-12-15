@@ -6,6 +6,18 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **OTS library stores the pack price** (INTERFACES, purchasing columns). `pack_price` is what
+  one orderable item costs, as the supplier shows it; the unit price is worked out from it.
+  `pack_qty` `A/R` marks a part used as required (threadlocker, glue, tape): its unit price is
+  0, so it adds nothing to a BOM cost, and one is still ordered when none is on hand. BOM sources
+  keep `unit_price`.
+- **Part classes A to C by risk** (SOP-002 section 6, SOP-005 sections 4 and 5a). A critical
+  (safety: mains wiring, protection devices, power supplies; new), B key (the old A), C standard
+  (the old B and C). Consumables are not a class. Class A is bought from an approved supplier
+  only, with its ratings, certification mark and datasheet kept. The OTS library gives each part
+  its `match`, writes words instead of blank cells (`none`, `not given`, `on request`, `not
+  checked`), shows no model as `none`, and reads a BOM quantity `A/R` as one pack per build
+  (`docs/INTERFACES.md`). Product BOMs take the new letters when they update to this release.
 - **The project tracker follows the work, on every branch** (template `lifecycle.yml`, new
   `tools/tracker_site.py`, `README.md`, `AGENTS.md`). It was published only from `main`, so it showed the
   released state while gate work and change requests sat on branches, and Pages was left for the human to turn
@@ -46,6 +58,11 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
   and G2 pass in one approval, so nothing made the scope and requirements come before the design;
   on the plate resort base the design was reworked before any scope or requirement was written.
   The balanced and human-driven levels already pass G0 and G1 first.
+- **Tracker: the released revision comes from the released files** (`tools/lifecycle.py`). The
+  tracker read the revision from the last build record, so a revision released without a build
+  (documents only) never showed: the lab sensor node read "revision A released" after rev B. It
+  now takes the latest revision with released files in `03_build_package/`
+  (`<PN>..._rev_<X>_<YYMMDD>`) and that release's date, and falls back to the build record.
 
 ## QMS-rev-A (1.0.0), released 2026-12-07
 
