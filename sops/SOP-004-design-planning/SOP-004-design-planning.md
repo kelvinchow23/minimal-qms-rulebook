@@ -232,7 +232,8 @@ scorecard is reviewed with the future improvements at G4.
 ## 9. Build package
 The build package (`03_build_package/`) holds the design outputs needed to buy, make,
 build and test the product, as one build document per in-house assembly (SOP-006 section 4),
-flat, with no subfolders:
+each in its own folder named by the assembly's PN and short name (`<PN>_<short-name>/`), so a
+sub-assembly's document can be reused unchanged by another product or variant:
 - the build document `<PN>_assembly_instructions_rev_<X>.pdf`: the assembly instruction, carrying the assembly's PN
   and revision;
 - its appendices as separate files: A01 BOM for ordering (SOP-002), A02 make files (STL or 3MF
@@ -240,6 +241,10 @@ flat, with no subfolders:
   assembly files such as Gerbers; each with the CAD version it came from), A03 inspection and
   test procedures (SOP-006, SOP-007), A04 build traveller and A05 incoming inspection record
   (SOP-006), A06 software or firmware with its version, once released;
+- in the top assembly's folder, also the purchasing BOM (`<PN>-A01_bom_flat_rev_<X>.csv`): every
+  part of one finished unit, through every sub-assembly, with quantities multiplied through and
+  summed, and the sub-assemblies it is used in. It is generated from the assembly BOMs and
+  never edited by hand.
 
 The make files are exported before the G2 review, so the approver reviews the actual outputs;
 approval freezes those versions for the first builds, and the CAD versions are marked after

@@ -38,14 +38,15 @@ fails, mark it, keep it apart from accepted stock, and raise an NC (SOP-008).
 
 ## 4. Build document: assembly instruction, checks and traveller
 Each assembly (`PPP-A-NNNN`) built in-house has a build document: its assembly instruction
-(`03_build_package/<PN>_assembly_instructions_rev_<X>.pdf`, SOP-006-A04), a controlled document with the same PN and
+(`03_build_package/<PN>_<short-name>/<PN>_assembly_instructions_rev_<X>.pdf`, SOP-006-A04), a controlled document with the same PN and
 revision as the assembly, and its appendices (SOP-004 section 9). It is written for the
 person doing the work: pictures first, short text. Its sources are kept in
-`02_design/build_document/` and the document is generated from them.
+`02_design/build_document/<PN>_<short-name>/` and the document is generated from them. A
+sub-assembly built from its own document is one part in its parent's instruction.
 
 Three kinds of check are kept apart:
 - **Incoming inspection:** on receipt of each critical part (section 3), from its checks
-  (`02_design/build_document/inspection_checks.csv`, SOP-006-A05), issued in appendix A03.
+  (`inspection_checks.csv` beside the assembly's BOM source, SOP-006-A05), issued in appendix A03.
 - **In-process checks:** a check at the end of each assembly step, in the instruction.
 - **Final checks and tests:** after assembly; tests per SOP-007, issued in appendix A03.
 
@@ -165,8 +166,8 @@ and change only through a revision of this SOP.
 | SOP-006-A01 | Build record header | [SOP-006-A01-build.yaml](SOP-006-A01-build.yaml) | `builds/B00n/build.yaml` |
 | SOP-006-A02 | Incoming inspection record | [SOP-006-A02-inspection.csv](SOP-006-A02-inspection.csv) | Issued as appendix A05 of the build document; filled as `builds/B00n/incoming_<date>.csv`, one per delivery |
 | SOP-006-A03 | Trace record | [SOP-006-A03-trace.csv](SOP-006-A03-trace.csv) | `builds/B00n/trace.csv` |
-| SOP-006-A04 | Assembly instruction | [SOP-006-A04-assembly-instruction.md](SOP-006-A04-assembly-instruction.md) | `03_build_package/<PN>_assembly_instructions_rev_<X>.pdf` (generated from `02_design/build_document/`) |
-| SOP-006-A05 | Incoming inspection checks | [SOP-006-A05-inspection-checks.csv](SOP-006-A05-inspection-checks.csv) | `02_design/build_document/inspection_checks.csv` (issued in appendix A03) |
+| SOP-006-A04 | Assembly instruction | [SOP-006-A04-assembly-instruction.md](SOP-006-A04-assembly-instruction.md) | `03_build_package/<PN>_<short-name>/<PN>_assembly_instructions_rev_<X>.pdf` (generated from `02_design/build_document/`) |
+| SOP-006-A05 | Incoming inspection checks | [SOP-006-A05-inspection-checks.csv](SOP-006-A05-inspection-checks.csv) | `02_design/build_document/<PN>_<short-name>/inspection_checks.csv` (issued in appendix A03) |
 | SOP-006-A06 | Unit history | [SOP-006-A06-unit-history.csv](SOP-006-A06-unit-history.csv) | `builds/unit_history.csv` |
 | SOP-006-A07 | Process qualification register | [SOP-006-A07-qualifications.csv](SOP-006-A07-qualifications.csv) | lab repository `qualifications.csv` (not in product repos) |
 | SOP-006-A08 | Print log | [SOP-006-A08-print-log.csv](SOP-006-A08-print-log.csv) | `builds/B00n/print_log.csv` |

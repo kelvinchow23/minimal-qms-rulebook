@@ -23,15 +23,18 @@ worklog.md                      SOP-003  check-ins and notable working decisions
   as_found/                     SOP-004  adopted designs only: the design as found (CAD
                                          copy, documents, photos if any), kept unedited, and
                                          inventory.csv (SOP-004-A07)
-  build_document/               SOP-006  sources of each build document: steps, pictures,
-                                         bom.csv, inspection_checks.csv, CAD/ECAD exports
-  build_document/redlines.csv   SOP-004  RL-nnn: fixes to the build document found while building
+  build_document/               SOP-006  sources of the build documents, one folder per in-house
+    <PN>_<short-name>/                   assembly: steps, pictures, bom.csv (its direct parts),
+                                         inspection_checks.csv, CAD/ECAD exports
+  build_document/redlines.csv   SOP-004  RL-nnn: fixes to a build document found while building
   test_procedures/TP-nnn.md     SOP-007  test procedure and analysis sources, test tools
   software/                     SOP-004  software and firmware source
   future_improvements.csv       SOP-004  FI-nnn: what could be better and can wait
-03_build_package/               SOP-004  the build documents only, flat (no subfolders)
+03_build_package/               SOP-004  the build documents only, one folder per in-house assembly
+ <PN>_<short-name>/                      e.g. PRX-A-0002_base/; holds that assembly's document:
   <PN>_assembly_instructions_rev_<X>.pdf               SOP-006  build document: the assembly instruction
-  <PN>-A01_bom_rev_<X>.csv       SOP-002  appendix: BOM for ordering
+  <PN>-A01_bom_rev_<X>.csv       SOP-002  appendix: assembly BOM, its direct parts (a sub-assembly is one line)
+  <PN>-A01_bom_flat_rev_<X>.csv  SOP-002  top assembly only: purchasing BOM, every part of one unit
   <PN>-A02_make_files_rev_<X>.zip SOP-004 appendix: STL, drawings, Gerbers (with CAD version); from G3
                                          the sliced plates (3MF) the verified units were printed from
   <PN>-A03_test_rev_<X>.pdf SOP-006/007 appendix: incoming, in-process and
@@ -204,15 +207,18 @@ an activity of the product and has no scorecard row.
 
 | Column | Values | Used in |
 |---|---|---|
-| `class` | `A` / `B` / `C` | OTS library and BOM sources; sets the A01 Purchasing column |
+| `class` | `A` critical / `B` key / `C` standard (SOP-002 section 6) | OTS library and BOM sources; sets the A01 Purchasing column |
+| words instead of a blank | `none`, `not given` (the supplier does not say, e.g. a McMaster-Carr manufacturer), `on request` (a price that is not public), `not checked` (not looked up yet); no OTS library cell is blank | OTS `parts/CCC.csv` |
+| `qty` `A/R` | as required (threadlocker, glue, cable ties): costs 0 in the BOM; one pack is ordered when none is on hand | BOM `bom.csv` |
 | OTS `notes` starting `Obsolete` | e.g. `Obsolete: discontinued; use HWB-0012` | OTS parts have no lifecycle column; an obsolete part keeps its PN and row (SOP-002 section 5) |
-| `unit_price` | price of **one piece**, with `currency` and `price_date` | OTS `parts/CCC.csv`, BOM sources |
-| OTS `notes` starting `Price on request` | e.g. `Price on request: request a quote from the supplier`; `unit_price` and `price_date` blank | a public OTS part whose price is not public; the price is a price row (same PN, price columns and a source note) in the private OTS library (SOP-005 section 6) |
-| `pack_qty` | pieces per orderable pack, whole number ≥ 1 (`1` if sold singly); the pack price is `unit_price × pack_qty` | OTS `parts/CCC.csv` only; custom parts are one piece per item |
-| purchasing columns | `manufacturer, manufacturer_pn, supplier, supplier_pn, link, unit_price, pack_qty, currency, price_date`: same names and order in both places, one value per cell (no `mpn`) | OTS `parts/CCC.csv`, BOM `bom.csv` |
-| what must match | `match` (`mpn` or `spec`, `-` for custom parts) and `match_check` (the design feature to check when a `spec` part differs, or `-`); replaces `exact_part` (SOP-002 section 4) | BOM `bom.csv` |
-| alternates | `alternates`: approved drop-in MPNs for the PN, `<manufacturer> <MPN>` separated by `; `, blank for none (SOP-002 section 4) | OTS `parts/CCC.csv` |
-| `model`, `model_source` | `model`: blank (no 3D model yet), `supplier` (the supplier's or manufacturer's own model), `drawing` (built from the manufacturer's drawing, datasheet or board file), `community` (someone else's model) or `ghost` (not modelled on purpose; an empty design so the CAD BOM is complete). `model_source`: the web page the model or drawing came from. One model per PN, shared by every product; where it lives in the organization's CAD is `models.csv` (`pn, fusion_design, fusion_link, notes`) in the private OTS library | OTS `parts/CCC.csv` only |
+| `pack_price` | price of one orderable item as the supplier shows it (a pack of 100, a bottle, one board), with `currency` and `price_date` | OTS `parts/CCC.csv` |
+| `unit_price` | price of **one piece**: in the OTS library it is worked out, `pack_price / pack_qty`, and 0 for an `A/R` part; stored only in BOM sources and custom parts | BOM sources, custom `parts.csv` |
+| OTS `notes` starting `Price on request` | e.g. `Price on request: request a quote from the supplier`; `pack_price`, `currency` and `price_date` `on request` | a public OTS part whose price is not public; the price is a price row (same PN, price columns and a source note) in the private OTS library (SOP-005 section 6) |
+| `pack_qty` | pieces per orderable item, whole number ≥ 1 (`1` if sold singly), or `A/R` for a part used as required (threadlocker, glue, tape), whose unit price is 0 | OTS `parts/CCC.csv`, BOM sources; custom parts are one piece per item |
+| purchasing columns | `manufacturer, manufacturer_pn, supplier, supplier_pn, link`, then the price: `pack_price, pack_qty` in the OTS library, `unit_price, pack_qty` in a BOM; then `currency, price_date`. One value per cell (no `mpn`) | OTS `parts/CCC.csv`, BOM `bom.csv` |
+| what must match | `match` (`mpn` or `spec`, `-` for custom parts) and `match_check` (the design feature to check when a `spec` part differs, or `-`); replaces `exact_part` (SOP-002 section 4) | BOM `bom.csv`; OTS `parts/CCC.csv` (`match` only) |
+| alternates | `alternates`: approved drop-in MPNs for the PN, `<manufacturer> <MPN>` separated by `; `, or `none` (SOP-002 section 4) | OTS `parts/CCC.csv` |
+| `model`, `model_source` | `model`: `none` (no 3D model; an empty design may stand in for it so the CAD BOM is complete), `supplier` (the supplier's or manufacturer's own model), `drawing` (built from the manufacturer's drawing, datasheet or board file), or `community` (someone else's model). `model_source`: the web page the model or drawing came from, or `none`. One model per PN, shared by every product; where it lives in the organization's CAD is `models.csv` (`pn, fusion_design, fusion_link, notes`) in the private OTS library | OTS `parts/CCC.csv` only |
 | `description` | one line, what the part is first, then key specs; fasteners `Type, size, [style, ]material` (e.g. `Screw, M3 x 6 mm, button head hex drive, 18-8 stainless`) | OTS `parts/CCC.csv`, BOM |
 | `qty` (purchases) | pieces, not packs: 2 packs of 100 is `200` | purchases.csv |
 | `result` | `pass` / `fail` / `na` | incoming inspection record, test_results.csv |
