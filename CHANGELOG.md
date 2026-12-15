@@ -6,6 +6,27 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **OTS library stores the pack price** (INTERFACES, purchasing columns). `pack_price` is what
+  one orderable item costs, as the supplier shows it; the unit price is worked out from it.
+  `pack_qty` `A/R` marks a part used as required (threadlocker, glue, tape): its unit price is
+  0, so it adds nothing to a BOM cost, and one is still ordered when none is on hand. BOM sources
+  keep `unit_price`.
+- **Part classes A to C by risk** (SOP-002 section 6, SOP-005 sections 4 and 5a). A critical
+  (safety: mains wiring, protection devices, power supplies; new), B key (the old A), C standard
+  (the old B and C). Consumables are not a class. Class A is bought from an approved supplier
+  only, with its ratings, certification mark and datasheet kept. The OTS library gives each part
+  its `match`, writes words instead of blank cells (`none`, `not given`, `on request`, `not
+  checked`), shows no model as `none`, and reads a BOM quantity `A/R` as one pack per build
+  (`docs/INTERFACES.md`). Product BOMs take the new letters when they update to this release.
+- **The project tracker follows the work, on every branch** (template `lifecycle.yml`, new
+  `tools/tracker_site.py`, `README.md`, `AGENTS.md`). It was published only from `main`, so it showed the
+  released state while gate work and change requests sat on branches, and Pages was left for the human to turn
+  on, so two of three projects never had one. kc, 2026-12-14: "If it's just in main, it's only in released
+  state ever; that makes zero sense. The point is to assist it during the lifecycle." Now every push to any
+  branch publishes one tracker per branch (`main` and every unmerged branch changed in the last 30 days), the
+  front page is the branch that changed last, a bar on each page links to the others, the link is the first
+  line of the README, and the agent turns Pages on when the repository is first pushed. Replaces the `ecr/**`
+  trigger in #82. In use on the lab sensor node, the photoreactor and the plate resort.
 - **The organization's purchasing system may be the purchase list** (SOP-005 section 4a, SOP-006
   sections 3, 5, 6 and 9, SOP-004-A01 `purchase_list`). A product keeps no `purchases.csv` when the
   organization's system already holds each line's PN, quantity, supplier, link, order date, order
@@ -32,6 +53,19 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
   both took ECJ-0005 to ECJ-0007, ECS-0001 and HWB-0037, and the plate resort and the
   photoreactor both took ECJ-0012.
 
+- **Circuit boards have their own BOM categories** (SOP-002 sections 3 and 9): `PCBA` for a custom board
+  ordered assembled, the usual case, and `PCB` for one ordered bare, beside `Custom (part)`, `Custom (assembly)`
+  and `OTS`. A board ordered assembled was `Custom (assembly)` and its bare board `Custom (part)`, the same as a
+  printed housing, so a BOM did not say which lines are boards. Tools that pick custom lines by a category starting
+  with `Custom` also take `PCBA` and `PCB` (parts library `lib.py`). Found on the lab sensor node's HAT (ECR-006).
+- **A custom part redesigned with its assembly takes a new revision** (SOP-002 section 4). A custom part used in
+  one assembly only, redesigned for the same job in a new revision of that assembly, keeps its PN and takes the next
+  revision even when it no longer fits the earlier one; interchangeability is judged at the assembly, and a spare is
+  made from the release of the unit's own assembly revision. A shared part, or one stocked as a spare on its own,
+  still takes a new PN. Revision or new PN is decided before the design starts, and a revision is drawn in the
+  existing CAD design. Found on the lab sensor node rev C: the new housing base and lid were drawn as new designs
+  with new PNs (LSN-0007, LSN-0009), then made rev B of LSN-0001 and LSN-0002 under a deviation (kc: "It really
+  should just be a rev of the first sensor pod, rev B, for the housing lid and base.").
 - **A part no longer sold** (SOP-005 section 5b, gate checklists G2 and G3). When an OTS part on a
   BOM is discontinued with no listed alternate: mark it obsolete in the library, count the stock
   on hand and record it as a risk, and record the replacement as a future improvement. A design may
@@ -45,6 +79,11 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
   and G2 pass in one approval, so nothing made the scope and requirements come before the design;
   on the plate resort base the design was reworked before any scope or requirement was written.
   The balanced and human-driven levels already pass G0 and G1 first.
+- **Tracker: the released revision comes from the released files** (`tools/lifecycle.py`). The
+  tracker read the revision from the last build record, so a revision released without a build
+  (documents only) never showed: the lab sensor node read "revision A released" after rev B. It
+  now takes the latest revision with released files in `03_build_package/`
+  (`<PN>..._rev_<X>_<YYMMDD>`) and that release's date, and falls back to the build record.
 
 ## QMS-rev-A (1.0.0), released 2026-12-07
 

@@ -31,6 +31,9 @@ Every item on a BOM has a part number (PN). The rules, whatever the format:
 - Custom PNs are scoped to the project; bought (OTS) PNs are shared across projects.
 - An assembly has sub-parts or requires an assembly or modification instruction. A PCB
   ordered already assembled is an assembly.
+- A custom circuit board is named by what is bought: on a BOM its category is `PCBA` when it is
+  ordered assembled (the usual case) and `PCB` when it is ordered bare. Its PN follows the
+  rules above: a PCBA has an assembly PN, a bare PCB a part PN.
 
 | Type | Kept in |
 |---|---|
@@ -57,14 +60,25 @@ gitplm (see NOTICE).*
 The revision is a separate field, not part of the PN: `PRX-0002` rev `B`. Revisions run
 A, B, C …, omitting I, O, Q, S, X and Z.
 - **Interchangeable change** (same form, fit and function): increment the revision.
-- **Non-interchangeable change:** assign a new PN.
+- **Non-interchangeable change:** assign a new PN, except as below.
+- **A custom part redesigned with its assembly:** a custom part used in one assembly only,
+  redesigned for the same job in a new revision of that assembly, takes a new revision even
+  when it no longer fits the earlier one (e.g. a printed housing base and lid redrawn together).
+  The part is replaced only as part of its assembly, so interchangeability is judged there. A
+  spare is made from the release of the unit's own assembly revision, never from the latest
+  files, and the BOM line says which earlier revision it does not replace. A part used in more
+  than one assembly, or bought or stocked as a spare on its own, still takes a new PN.
+- **Decide before the design starts.** When an existing part is to be redesigned, decide
+  revision or new PN first, with the approver, and allocate a new PN only when one is needed.
+  A revision is drawn in the existing CAD design, continuing its history (the playbook's CAD
+  skills), never in a new design numbered afterwards.
 - Firmware uses its version tag (e.g. `v1.2.0`) as the revision.
 - OTS parts have no internal revision; the manufacturer part number defines them. A
   replacement MPN that is not a drop-in substitute receives a new PN.
 - **What must match.** Each OTS line of a BOM states in `match` what may be bought:
   - `mpn`: only the manufacturer part number on the line, or an alternate listed for the PN in
-    the OTS library. A supplier part number never defines the part. Class A lines are always
-    `mpn`.
+    the OTS library. A supplier part number never defines the part. Class A and B lines are
+    always `mpn`. The OTS library row gives each part's `match`.
   - `spec`: any part that matches the description. `match_check` names the feature of the
     design to check when the part bought differs from the one listed (e.g. the insert hole
     for a heat-set insert), or `-` when nothing needs checking.
@@ -134,20 +148,26 @@ column, so the purchaser knows which parts may come from anywhere:
 | A01 Purchasing | Meaning |
 |---|---|
 | `Custom` | A custom part (PPP-NNNN), made to its design |
-| `Approved supplier, this MPN` | Class A (`match` is always `mpn`) |
-| `Any supplier, this MPN` | Class B or C with `match: mpn`: the design depends on this exact part, e.g. a board the housing is built around |
-| `Any supplier, to spec: check <match_check>` | Class B or C with `match: spec` and a check, e.g. a heat-set insert whose hole is drawn for one size |
-| `Any supplier, to spec` | Class B or C with `match: spec` and no check: any part that matches the BOM description |
+| `Approved supplier, this MPN` | Class A or B (`match` is always `mpn`) |
+| `Any supplier, this MPN` | Class C with `match: mpn`: the design depends on this exact part, e.g. a board the housing is built around |
+| `Any supplier, to spec: check <match_check>` | Class C with `match: spec` and a check, e.g. a heat-set insert whose hole is drawn for one size |
+| `Any supplier, to spec` | Class C with `match: spec` and no check: any part that matches the BOM description |
+
+The class says what a wrong or fake part would cost:
 
 | Class | Items | Bought from |
 |---|---|---|
-| **A** | Parts where a wrong or fake part causes a real problem: safety (power supplies), measurement (sensors), certification (radio boards), and key components | An approved supplier (SOP-005), or stock accepted by a check (SOP-005 section 5a) |
-| **B** | Low-risk parts: hardware (screws, inserts, standoffs), cables, memory cards, passive adapter boards | Any supplier; the listed MPN where `match` is `mpn` |
-| **C** | Consumables: glue, flux, solder, zip ties | Any source |
+| **A** Critical | Safety: mains wiring, protection devices (fuses, thermal cut-offs, breakers), power supplies | An approved supplier (SOP-005) only. The OTS library keeps its ratings, its certification mark and listing number (e.g. CSA, UL) and its datasheet; its marking is checked on receipt; it is not substituted without a change request |
+| **B** Key | A wrong part breaks the function or a measurement: sensors, controllers, single-board computers, motors | An approved supplier (SOP-005), or stock accepted by a check (SOP-005 section 5a) |
+| **C** Standard | Low risk: hardware (screws, inserts, standoffs), cables, connectors, passives, memory cards, adhesives | Any supplier; the listed MPN where `match` is `mpn` |
+
+A part used up while building (solder, flux, alcohol) is not on the BOM and has no class. A
+part left in the unit takes the class of the job it does: a cable tie that holds a thermal
+protector in place is B.
 
 Custom parts are made in house or by a chosen maker; the critical ones are inspected on receipt
 (SOP-006 section 3). Traceability to purchases is optional (SOP-006 section 6). The class is
-set per PN; when in doubt, assign A.
+set per PN; when in doubt, assign the higher class.
 *Basis: ISO §8.5.2 and §8.4.2 allow traceability and control to be set by risk. The A/B/C
 scheme is a minimalQMS choice.*
 
@@ -191,7 +211,8 @@ The variant, software and tag rules are a minimalQMS choice.*
   the purchasing BOM, flattened from them (SOP-004 section 9). Each BOM is
   read from the CAD tools. The source holds, per line (SOP-002-A02): `ref` (the callout used
   in the assembly instruction), `internal_pn`, `rev` (custom parts), `description`, `category`
-  (`Custom (part)`, `Custom (assembly)` or `OTS`), `class`, `match` and `match_check` (what
+  (`Custom (part)`, `Custom (assembly)`, `PCBA`, `PCB` or `OTS`; `PCBA` and `PCB` are custom
+  circuit boards, section 3), `class`, `match` and `match_check` (what
   must match, section 4), `qty`, `unit` in capitals (`EA`), `manufacturer`, `manufacturer_pn`,
   `supplier`, `supplier_pn`, `link`, `unit_price`, `pack_qty`, `currency`, `price_date`,
   `cad_source`, `notes`. A cell that does not apply is left empty or holds `-`. The issued A01
