@@ -19,7 +19,8 @@ worklog.md                      SOP-003  check-ins and notable working decisions
   risks.csv                     SOP-004  RISK-nnn (lightweight FMEA)
 02_design/
   reviews/DR-nnn/               SOP-003  package, minutes, visuals (no raw session transcript: SOP-001 section 7)
-  reviews/findings.csv          SOP-003  every finding about the product, with its decision (F-nnn)
+  reviews/findings.csv          SOP-003  what a person must decide about the product (F-nnn)
+  reviews/agent_notes.csv       SOP-003  what agents and checks noticed or fixed; no decision
   as_found/                     SOP-004  adopted designs only: the design as found (CAD
                                          copy, documents, photos if any), kept unedited, and
                                          inventory.csv (SOP-004-A07)

@@ -1,0 +1,3 @@
+date,source,note,action,record
+2026-12-03,independent schematic audit,"R12 pull-up on the reset line was 100k; datasheet asks 10k",fixed in the schematic (PHR-A-0002 commit 1a2b3c4),02_design/reviews/audits/PHR-A-0002_schematic_audit.md
+2026-12-04,DRC,"No errors after the fixes",none needed,"example rows - delete; one line per note, no decision; action: what was done, or none needed"

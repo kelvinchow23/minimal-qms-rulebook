@@ -50,8 +50,8 @@ contains:
 
 Keep the review short enough to be read. Every decision is pre-filled with the agent's
 recommendation and a one-line reason, so the approver corrects instead of composing. The
-package shows at most five findings that matter; the rest are in the findings list. Findings
-about minimalQMS itself are not in a product review (section 6a). At the balanced
+package shows at most five findings, the ones that block the gate first; agent notes are not
+in it (section 6a). Findings about minimalQMS itself are not in a product review. At the balanced
 level the package and the minutes are one file, `DR-nnn/review.md`. At the agent-driven level
 there is no review record: the design history is in `worklog.md`, and each approval is quoted
 in `plan.yaml` (SOP-004 section 3a).
@@ -68,7 +68,7 @@ choice (SOP-001 section 8).*
 1. The agent presents each change group in turn. The approver questions and challenges it.
 2. The approver gives each group a disposition: accept, reject (with reason), or accept
    with action (`A-nnn`, with an owner).
-3. The approver accepts or rejects each independent finding, with a reason for rejection.
+3. The approver decides each finding in the package, with a reason for a rejection.
 4. The agent asks one question that names exactly what is being approved, e.g. *"Approve
    DR-004: PRX-0002 rev B, 5 groups accepted, 1 with action A-012?"*
 5. The approver answers yes or no. The answer is the approval (SOP-001 section 7).
@@ -89,20 +89,25 @@ The minutes are merged by a human through a PR (SOP-001). An action remains open
 is closed with evidence or carried forward at the next gate.
 *Basis: ISO §8.3.4, §8.3.6. Quoting the approval is a minimalQMS choice.*
 
-## 6a. Findings list
-Every finding about the product is kept in one list, `02_design/reviews/findings.csv`
-(SOP-003-A04), whatever raised it: a review, an independent check, a build, a test, or the
-as-found inventory of an adopted design (SOP-004 section 7a). Each line has an ID (`F-nnn`),
-the date, where it came from, the finding, the agent's recommendation with a one-line reason,
-the human's decision (accept, reject with a reason, or defer to a named gate or a later change),
-who decided, the status, and the record that holds the detail.
-- The agent adds lines and recommendations. Only the human decides.
-- A gate approval is not asked while a line raised before that gate is undecided: each is
-  decided or deferred first.
-- A review package lists the open lines by ID instead of repeating them.
-- Findings about minimalQMS itself are kept apart, in `qms/qms-findings.csv`.
+## 6a. Findings and agent notes
+Two lists, so a person reads only what needs them.
 
-*Basis: ISO §8.3.4 (problems found in reviews and the actions taken are recorded). One list
+- **Findings** (`02_design/reviews/findings.csv`, SOP-003-A04): only what a person must
+  decide. A finding changes the design, the build or a release beyond what was approved,
+  accepts a risk, or spends money. Each line has an ID (`F-nnn`), the date, where it came
+  from, the finding, the agent's recommendation with a one-line reason, the decision (accept,
+  reject with a reason, or defer to a named gate or a later change), who decided, the status,
+  and the record that holds the detail. Only a person decides. A gate is not approved while
+  a finding raised before it is undecided.
+- **Agent notes** (`02_design/reviews/agent_notes.csv`, SOP-003-A05): everything else an
+  agent or a check notices: a fault fixed within what was approved, a check that passed, a
+  note for the build document, an audit report and what was done about it. One line each,
+  no decision. Nobody reviews them; they are read for the lessons recorded at release.
+
+An agent does not raise a finding about its own work in progress: it fixes it, or notes it.
+Findings about minimalQMS itself are kept apart, in `qms/qms-findings.csv`.
+
+*Basis: ISO §8.3.4 (problems found in reviews and the actions taken are recorded). The split
 is a minimalQMS choice.*
 
 ## 7. Check-ins
@@ -126,3 +131,4 @@ and change only through a revision of this SOP.
 | SOP-003-A02 | Review minutes | [SOP-003-A02-review-minutes.md](SOP-003-A02-review-minutes.md) | `02_design/reviews/DR-nnn/minutes.md` |
 | SOP-003-A03 | Work log | [SOP-003-A03-worklog.md](SOP-003-A03-worklog.md) | `worklog.md` |
 | SOP-003-A04 | Findings list | [SOP-003-A04-findings.csv](SOP-003-A04-findings.csv) | `02_design/reviews/findings.csv` |
+| SOP-003-A05 | Agent notes | [SOP-003-A05-agent-notes.csv](SOP-003-A05-agent-notes.csv) | `02_design/reviews/agent_notes.csv` |
