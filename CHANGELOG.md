@@ -6,6 +6,11 @@ the playbook (SOP-001 section 5). Projects run under a release, never under `mai
 
 ## Unreleased (toward QMS-rev-B)
 
+- **Findings are only what a person must decide** (SOP-003 section 6a, AGENTS.md hard rule 8).
+  Everything else an agent or a check notices goes in a new list, `agent_notes.csv`
+  (SOP-003-A05), with no decision; it is read for the lessons at release. A review package shows
+  at most five findings, blockers first. On the photoreactor, 70 of 135 findings had never needed
+  a person.
 - **OTS library stores the pack price** (INTERFACES, purchasing columns). `pack_price` is what
   one orderable item costs, as the supplier shows it; the unit price is worked out from it.
   `pack_qty` `A/R` marks a part used as required (threadlocker, glue, tape): its unit price is

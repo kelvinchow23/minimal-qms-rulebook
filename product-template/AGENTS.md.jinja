@@ -100,9 +100,10 @@ human for approval.
 7. **No secrets in the repo:** no API keys, tokens, passwords, Wi-Fi credentials or personal data.
    No price that is not public (a quote, a discount): it stays in the private OTS library,
    and this repo says `on request` (SOP-005 section 6).
-8. **AI output is input, not a decision.** List each finding in
-   `02_design/reviews/findings.csv` with a recommendation, so the human can accept or
-   reject it. Don't resolve findings yourself.
+8. **AI output is input, not a decision.** Put a finding in `02_design/reviews/findings.csv`,
+   with a recommendation, only when a person must decide it (it changes the design, the build
+   or a release beyond what was approved, accepts a risk, or spends money), and don't decide it
+   yourself. Everything else you notice or fix goes in `02_design/reviews/agent_notes.csv`.
 9. **Work on the current gate only.** Exploring and discussing later work is fine; acting on
    it is not. Do not register the project before G0, allocate custom part or assembly
    numbers before the design stage (after G1), order anything before the G2 approval, or release
